@@ -25,6 +25,7 @@ execute if score @s sr_act matches 502 run function soulbound_rpg:duo/ring_tp
 execute if score @s sr_act matches 503 run function soulbound_rpg:duo/pouch_use
 execute if score @s sr_act matches 504 run function soulbound_rpg:duo/love_letter
 execute if score @s sr_act matches 505 run function soulbound_rpg:duo/quest_next
+execute if score @s sr_act matches 506 run function soulbound_rpg:cottage/build
 execute if score @s sr_act matches 101 run function soulbound_rpg:classes/select_1
 execute if score @s sr_act matches 102 run function soulbound_rpg:classes/select_2
 execute if score @s sr_act matches 103 run function soulbound_rpg:classes/select_3

@@ -51,6 +51,48 @@ def tellraw(target: str, components: object) -> str:
     return f"tellraw {target} {json.dumps(components, ensure_ascii=False)}"
 
 
+def to_snbt(obj: object) -> str:
+    """Convert Python primitives/dicts/lists into valid Minecraft 1.21.5+/26.3 SNBT."""
+    if isinstance(obj, bool):
+        return "true" if obj else "false"
+    if isinstance(obj, int):
+        return str(obj)
+    if isinstance(obj, str):
+        return json.dumps(obj, ensure_ascii=False)
+    if isinstance(obj, list):
+        return "[" + ",".join(to_snbt(x) for x in obj) + "]"
+    if isinstance(obj, dict):
+        return "{" + ",".join(f"{k}:{to_snbt(v)}" for k, v in obj.items()) + "}"
+    raise TypeError(f"Unsupported SNBT value: {type(obj)}")
+
+
+def bk_txt(text: str, color: str = "black", bold: bool = False, underlined: bool = False) -> dict:
+    d: dict[str, object] = {"text": text, "color": color}
+    if bold:
+        d["bold"] = True
+    if underlined:
+        d["underlined"] = True
+    return d
+
+
+def bk_cmd(label: str, color: str, trigger_id: int, bold: bool = True) -> dict:
+    return {
+        "text": label,
+        "color": color,
+        "bold": bold,
+        "click_event": {"action": "run_command", "command": f"/trigger sr_act set {trigger_id}"},
+    }
+
+
+def bk_page(label: str, color: str, page: int, bold: bool = True) -> dict:
+    return {
+        "text": label,
+        "color": color,
+        "bold": bold,
+        "click_event": {"action": "change_page", "page": page},
+    }
+
+
 # --- Geometric VFX helpers ---
 def ring_particles(particle: str, radius: float, points: int, y: float = 0.2, phase: float = 0.0, speed: float = 0.0, count: int = 1) -> list[str]:
     cmds = []
@@ -102,16 +144,16 @@ def phoenix_wings(y_off: float, spread: float) -> list[str]:
 # 501=Link, 502=Ring TP, 503=Pouch, 504=Love Letter, 505=Next Quest
 
 CLASSES = [
-    (1, "Guerrero", "red", "Tanque melee: +6 HP, Resistencia, Espada Solar. Insignia: Grito de Guerra", 3, "warrior_emblem", "sun_blade"),
-    (2, "Mago", "aqua", "Maestro arcano: +60 Maná max, regen rápida. Insignia: Bola de Fuego", 4, "mage_emblem", "arcane_wand"),
-    (3, "Sanador", "green", "Soporte vital: +25 Maná, curación potenciada. Insignia: Luz Curativa", 5, "healer_emblem", "healing_charm"),
-    (4, "Arquero", "lime", "Cazador ágil: Velocidad, Arco Lunar. Insignia: Lluvia de Flechas", 6, "ranger_emblem", "moon_bow"),
-    (5, "Asesino", "dark_purple", "Sigilo letal: Velocidad II agachado, Daga Sombría. Insignia: Paso Sombrío", 7, "rogue_emblem", "shadow_dagger"),
-    (6, "Paladín", "gold", "Protector sagrado: +4 HP, +4 Armadura. Insignia: Égida Sagrada", 8, "paladin_emblem", "sun_blade"),
-    (7, "Nigromante", "dark_aqua", "Magia oscura: +30 Maná, robo de vida al matar. Insignia: Cosecha de Almas", 9, "necro_emblem", "frost_staff"),
-    (8, "Bardo", "light_purple", "Potenciador Dúo: aura de pareja 35 bloques. Insignia: Melodía Estelar", 10, "bard_emblem", "arcane_wand"),
-    (9, "Druida", "dark_green", "Guardián natural: +20 Maná, regeneración floral. Insignia: Santuario del Bosque", 18, "druid_emblem", "druid_staff"),
-    (10, "Cronomante", "blue", "Señor del tiempo: +40 Maná, -20% cooldown. Insignia: Burbuja Temporal", 19, "chrono_emblem", "chrono_hourglass"),
+    (1, "Guerrero", "red", "Tanque melee: +6 HP, Resistencia, Espada Solar. Insignia: Grito de Guerra", 3, "warrior_emblem", "sun_blade", "TANQUE DE VANGUARDIA"),
+    (2, "Mago", "aqua", "Maestro arcano: +60 Maná max, regen rápida. Insignia: Bola de Fuego", 4, "mage_emblem", "arcane_wand", "SEÑOR DE LAS LLAMAS"),
+    (3, "Sanador", "green", "Soporte vital: +25 Maná, curación potenciada. Insignia: Luz Curativa", 5, "healer_emblem", "healing_charm", "LUZ DE LA PAREJA"),
+    (4, "Arquero", "lime", "Cazador ágil: Velocidad, Arco Lunar. Insignia: Lluvia de Flechas", 6, "ranger_emblem", "moon_bow", "TIRADOR CELESTE"),
+    (5, "Asesino", "dark_purple", "Sigilo letal: Velocidad II agachado, Daga Sombría. Insignia: Paso Sombrío", 7, "rogue_emblem", "shadow_dagger", "SOMBRA RELÁMPAGO"),
+    (6, "Paladín", "gold", "Protector sagrado: +4 HP, +4 Armadura. Insignia: Égida Sagrada", 8, "paladin_emblem", "sun_blade", "ESCUDO INQUEBRANTABLE"),
+    (7, "Nigromante", "dark_aqua", "Magia oscura: +30 Maná, robo de vida al matar. Insignia: Cosecha de Almas", 9, "necro_emblem", "frost_staff", "COSECHADOR DE ALMAS"),
+    (8, "Bardo", "light_purple", "Potenciador Dúo: aura de pareja 35 bloques. Insignia: Melodía Estelar", 10, "bard_emblem", "arcane_wand", "ARMONÍA ESTELAR"),
+    (9, "Druida", "dark_green", "Guardián natural: +20 Maná, regeneración floral. Insignia: Santuario del Bosque", 18, "druid_emblem", "druid_staff", "GUARDIÁN DEL BOSQUE"),
+    (10, "Cronomante", "blue", "Señor del tiempo: +40 Maná, -20% cooldown. Insignia: Burbuja Temporal", 19, "chrono_emblem", "chrono_hourglass", "MAESTRO DEL TIEMPO"),
 ]
 
 # 30 Skills: (idx 1..30, suffix, branch, tier 1..5, name, desc, prereq_or_None, auto_spell_id_or_None)
@@ -242,6 +284,7 @@ def build_load_and_tags() -> None:
 
     objectives = [
         ("sr_init", "dummy"),
+        ("sr_pid", "dummy"),
         ("sr_menu", "trigger"),
         ("sr_act", "trigger"),
         ("sr_hud_off", "dummy"),
@@ -317,29 +360,321 @@ def build_load_and_tags() -> None:
         lines.append(f"scoreboard objectives add {name} {crit}")
     lines += [
         "scoreboard players add #global sr_tick20 0",
+        "scoreboard players add #global sr_next_pid 0",
         "scoreboard players add #quest sr_quest_id 0",
         "scoreboard players add #couple sr_bond_lvl 1",
         "scoreboard players add #couple sr_bond_xp 0",
+        # Personal Mana Bossbars (P1 & P2) + Couple Quest/Bond Bossbar
+        f'bossbar add {NS}:mana_p1 {{"text":"💧 MANÁ ARCANO","color":"aqua","bold":true}}',
+        f"bossbar set {NS}:mana_p1 color blue",
+        f"bossbar set {NS}:mana_p1 style notched_10",
+        f"bossbar set {NS}:mana_p1 max 100",
+        f"bossbar set {NS}:mana_p1 value 100",
+        f'bossbar add {NS}:mana_p2 {{"text":"💧 MANÁ ARCANO","color":"aqua","bold":true}}',
+        f"bossbar set {NS}:mana_p2 color blue",
+        f"bossbar set {NS}:mana_p2 style notched_10",
+        f"bossbar set {NS}:mana_p2 max 100",
+        f"bossbar set {NS}:mana_p2 value 100",
+        f'bossbar add {NS}:couple {{"text":"♥ RETO & VÍNCULO DE PAREJA","color":"light_purple","bold":true}}',
+        f"bossbar set {NS}:couple color pink",
+        f"bossbar set {NS}:couple style notched_10",
+        f"bossbar set {NS}:couple max 10",
+        f"bossbar set {NS}:couple value 0",
         f"execute unless score #quest sr_quest_id matches 1..6 run function {NS}:duo/quest_next",
         "scoreboard players enable @a sr_menu",
         "scoreboard players enable @a sr_act",
         tellraw(
             "@a",
             [
-                {"text": "✦ Soulbound RPG v2.0 ", "color": "light_purple", "bold": True},
-                {"text": "(10 Clases • 30 Habilidades • 24 Hechizos Animados) ", "color": "gray"},
+                {"text": "✦ Soulbound RPG v2.1 ", "color": "light_purple", "bold": True},
+                {"text": "(UI Smash • Grimorio Visual • Cabaña Inicial) ", "color": "gray"},
                 tr_btn("[Abrir Menú]", "gold", 1, "Haz clic o escribe /trigger sr_menu"),
-                {"text": " ", "color": "gray"},
-                tr_btn("[Kit Inicial]", "aqua", 9, "Recibe Grimorio, Anillo, Bolsa y Varita"),
+                {"text": " "},
+                tr_btn("[🏠 Cabaña Inicial]", "green", 506, "Construye el Refugio Soulbound con Roster visual y cofre"),
+                {"text": " "},
+                tr_btn("[📖 Grimorio]", "aqua", 9, "Recibe tu Libro Grimorio visual y kit inicial"),
             ],
         ),
     ]
     w_text(FN / "load.mcfunction", "\n".join(lines))
 
 
+def build_grimoire_book() -> None:
+    """Create a 12-page Smash-Ultimate-styled interactive visual written_book Grimoire."""
+    pages: list[list[dict]] = []
+
+    # Page 1: SMASH COVER & INDEX
+    pages.append([
+        bk_txt("✦ SOULBOUND RPG ✦\n", "dark_purple", bold=True),
+        bk_txt("━━━ ULTIMATE ━━━\n", "gold", bold=True),
+        bk_page("▶ ⚔ CLASES (1–5)\n", "dark_red", 2),
+        bk_page("▶ ⚔ CLASES (6–10)\n", "dark_blue", 3),
+        bk_page("▶ 📊 ATRIBUTOS\n", "gold", 4),
+        bk_page("▶ 🌳 ÁRBOL (I)\n", "dark_green", 5),
+        bk_page("▶ 🌳 ÁRBOL (II)\n", "dark_purple", 6),
+        bk_page("▶ ✨ HECHIZOS\n", "dark_aqua", 7),
+        bk_page("▶ ♥ MODO PAREJA\n", "light_purple", 11),
+        bk_page("▶ 🏠 CABAÑA\n", "dark_green", 12),
+        bk_txt("━━━━━━━━━━━━━━\n", "gray"),
+        bk_cmd("[🏠 CREAR CABAÑA]", "dark_green", 506),
+    ])
+
+    # Page 2: ROSTER 1-5
+    p2 = [bk_txt("⚔ ROSTER (1–5)\n", "dark_red", bold=True), bk_txt("Elige tu luchador:\n", "dark_gray")]
+    for cid, name, col, _, _, _, _, tag in CLASSES[:5]:
+        bcol = "dark_red" if col == "red" else ("dark_aqua" if col == "aqua" else ("dark_green" if col in ("green", "lime") else col))
+        p2 += [bk_cmd(f"[{name.upper()}] ", bcol, 100 + cid), bk_txt(f"\n {tag}\n", "dark_gray")]
+    p2 += [bk_page("← Portada  ", "gray", 1, False), bk_page("Pág. 6–10 →", "dark_blue", 3)]
+    pages.append(p2)
+
+    # Page 3: ROSTER 6-10
+    p3 = [bk_txt("⚔ ROSTER (6–10)\n", "dark_blue", bold=True), bk_txt("Elige tu luchador:\n", "dark_gray")]
+    for cid, name, col, _, _, _, _, tag in CLASSES[5:]:
+        bcol = "gold" if col == "gold" else ("dark_aqua" if col == "dark_aqua" else ("dark_purple" if col == "light_purple" else ("dark_green" if col == "dark_green" else "dark_blue")))
+        p3 += [bk_cmd(f"[{name.upper()}] ", bcol, 100 + cid), bk_txt(f"\n {tag}\n", "dark_gray")]
+    p3 += [bk_page("← 1–5  ", "dark_red", 2), bk_page("Portada", "gray", 1, False)]
+    pages.append(p3)
+
+    # Page 4: STATS & RESPEC
+    pages.append([
+        bk_txt("📊 ATRIBUTOS RPG\n", "gold", bold=True),
+        bk_txt("Ganas +2 pts/nivel\n━━━━━━━━━━━━━━\n", "dark_gray"),
+        bk_cmd("[+1 FUERZA]\n", "dark_red", 21),
+        bk_txt(" +0.5 Daño base\n", "dark_gray"),
+        bk_cmd("[+1 INTELIGENCIA]\n", "dark_aqua", 22),
+        bk_txt(" +12 Maná max\n", "dark_gray"),
+        bk_cmd("[+1 VITALIDAD]\n", "dark_green", 23),
+        bk_txt(" +1 Corazón perm.\n", "dark_gray"),
+        bk_cmd("[+1 AGILIDAD]\n", "gold", 24),
+        bk_txt(" +Velocidad perm.\n", "dark_gray"),
+        bk_cmd("[Ver Stats] ", "dark_blue", 10, False),
+        bk_cmd("[♻ Respec]", "dark_aqua", 12, False),
+    ])
+
+    # Page 5: SKILL TREE I
+    p5 = [bk_txt("🌳 ÁRBOL (I)\n", "dark_green", bold=True)]
+    for br, col in [("Combate", "dark_red"), ("Magia", "dark_aqua"), ("Exploración", "dark_green")]:
+        p5.append(bk_txt(f"• {br}:\n", col, bold=True))
+        for idx, _, b, tier, sname, *_ in SKILLS:
+            if b == br:
+                p5.append(bk_cmd(f"[{tier}]", col, 200 + idx))
+                p5.append(bk_txt(f"{sname[:9]} ", "black"))
+        p5.append(bk_txt("\n", "black"))
+    p5.append(bk_page("Árbol II →", "dark_purple", 6))
+    pages.append(p5)
+
+    # Page 6: SKILL TREE II
+    p6 = [bk_txt("🌳 ÁRBOL (II)\n", "dark_purple", bold=True)]
+    for br, col in [("Pareja", "dark_purple"), ("Elemental", "gold"), ("Arcana", "dark_blue")]:
+        p6.append(bk_txt(f"• {br}:\n", col, bold=True))
+        for idx, _, b, tier, sname, *_ in SKILLS:
+            if b == br:
+                p6.append(bk_cmd(f"[{tier}]", col, 200 + idx))
+                p6.append(bk_txt(f"{sname[:9]} ", "black"))
+        p6.append(bk_txt("\n", "black"))
+    p6.append(bk_page("← Árbol I", "dark_green", 5))
+    pages.append(p6)
+
+    # Pages 7..10: 4 Spell Schools
+    school_meta = [
+        (1, "🔥 ELEMENTAL", "gold", 8),
+        (2, "💚 LUZ & PAREJA", "dark_green", 9),
+        (3, "⚔ COMBATE", "dark_red", 10),
+        (4, "🌌 FINAL SMASH", "dark_purple", 7),
+    ]
+    for pg_id, title, col, nxt in school_meta:
+        pg = [bk_txt(f"{title}\n", col, bold=True), bk_cmd("[🔄 Cambiar Ranura]\n", "dark_blue", 11, False)]
+        for sid, _, sname, spg, cost, *_ in SPELLS:
+            if spg == pg_id:
+                pg += [
+                    bk_cmd("[▶]", "dark_aqua", 300 + sid),
+                    bk_cmd("[★]", "gold", 400 + sid),
+                    bk_txt(f" {sname[:12]}({cost})\n", "black"),
+                ]
+        pg.append(bk_page("Siguiente Escuela →", col, nxt, False))
+        pages.append(pg)
+
+    # Page 11: DUO MODE
+    pages.append([
+        bk_txt("♥ MODO PAREJA ♥\n", "dark_purple", bold=True),
+        bk_txt("━━━━━━━━━━━━━━\n", "gray"),
+        bk_cmd("[♥ VINCULAR PAREJA]\n\n", "dark_purple", 501),
+        bk_cmd("[💍 TP A MI PAREJA]\n\n", "dark_aqua", 502),
+        bk_cmd("[🎒 BOLSA COMÚN]\n\n", "gold", 503),
+        bk_cmd("[💌 CARTA DE AMOR]\n\n", "dark_red", 504),
+        bk_cmd("[📜 VER RETO DIARIO]\n", "dark_green", 6),
+        bk_cmd("[🔄 OTRO RETO]", "gray", 505, False),
+    ])
+
+    # Page 12: COTTAGE & QUICK CONTROLS
+    pages.append([
+        bk_txt("🏠 REFUGIO INICIAL\n", "dark_green", bold=True),
+        bk_txt("Construye tu cabaña\ncon Roster visual,\ncofre, 2 camas y\nFogata Mágica:\n\n", "dark_gray"),
+        bk_cmd("[🏠 CONSTRUIR AQUÍ]\n\n", "dark_green", 506),
+        bk_cmd("[🎁 KIT INICIAL]\n", "dark_aqua", 9),
+        bk_cmd("[👁 ALTERNAR HUD]\n", "dark_blue", 8, False),
+        bk_page("← Volver a Portada", "gray", 1, False),
+    ])
+
+    book_snbt = to_snbt({"title": "Grimorio Soulbound", "author": "Soulbound RPG", "pages": pages})
+    w_text(
+        FN / "rpg/give_grimoire_book.mcfunction",
+        f'give @s minecraft:written_book[minecraft:written_book_content={book_snbt},minecraft:custom_name={to_snbt({"text":"✦ Grimorio Visual Soulbound ✦","color":"light_purple","bold":True})}] 1',
+    )
+
+
+def build_cottage_and_roster() -> None:
+    """Build the cozy 11x11 Starter Cottage + Smash-style Roster Barrel Chest GUI!"""
+    # Roster Barrel filler (27 slots: 10 Class Emblems framed in black/yellow Smash glass!)
+    roster_items = []
+    # Slots 0..26 decorative frame
+    class_slots = {
+        2: CLASSES[0], 3: CLASSES[1], 4: CLASSES[2], 5: CLASSES[3], 6: CLASSES[4],
+        20: CLASSES[5], 21: CLASSES[6], 22: CLASSES[7], 23: CLASSES[8], 24: CLASSES[9],
+    }
+    for slot in range(27):
+        if slot in class_slots:
+            cid, name, col, _, _, emblem, _, tagline = class_slots[slot]
+            roster_items.append(
+                f'item replace block ~ ~ ~ container.{slot} with {NS}:{emblem}[minecraft:custom_name={to_snbt({"text":f"⚔ ELEGIR: {name.upper()} — {tagline}","color":col,"bold":True})},minecraft:custom_data={{sr_roster:{cid}}}] 1'
+            )
+        elif slot == 13:
+            roster_items.append(
+                f'item replace block ~ ~ ~ container.13 with {NS}:rpg_grimoire[minecraft:custom_name={to_snbt({"text":"✦ ROSTER DE CLASES — Haz clic en un Emblema ✦","color":"gold","bold":True})},minecraft:custom_data={{sr_roster_ui:1b}}] 1'
+            )
+        elif 9 <= slot <= 17:
+            roster_items.append(
+                f'item replace block ~ ~ ~ container.{slot} with minecraft:yellow_stained_glass_pane[minecraft:custom_name={to_snbt({"text":"━ SOULBOUND ROSTER ━","color":"gold"})},minecraft:custom_data={{sr_roster_ui:1b}}] 1'
+            )
+        else:
+            roster_items.append(
+                f'item replace block ~ ~ ~ container.{slot} with minecraft:black_stained_glass_pane[minecraft:custom_name={to_snbt({"text":" ","color":"dark_gray"})},minecraft:custom_data={{sr_roster_ui:1b}}] 1'
+            )
+    w_text(FN / "cottage/fill_roster.mcfunction", "\n".join(roster_items))
+
+    # Roster Chest watcher (checks every player for grabbed roster icon -> activates class & refills barrel!)
+    roster_watch = [
+        "# Check if player clicked/took a class emblem from the Smash Roster Barrel",
+        "clear @s *[minecraft:custom_data~{sr_roster_ui:1b}]",
+    ]
+    for cid, *_ in CLASSES:
+        roster_watch += [
+            f"execute if items entity @s container.* *[minecraft:custom_data~{{sr_roster:{cid}}}] run clear @s *[minecraft:custom_data~{{sr_roster:{cid}}}]",
+            # Use temp score to run select + refill cleanly
+        ]
+    # Clean version using store result score so we detect exact emblem taken!
+    roster_watch = [
+        "clear @s *[minecraft:custom_data~{sr_roster_ui:1b}]",
+    ]
+    for cid, *_ in CLASSES:
+        roster_watch += [
+            f"execute store result score @s sr_tmp run clear @s *[minecraft:custom_data~{{sr_roster:{cid}}}]",
+            f"execute if score @s sr_tmp matches 1.. run function {NS}:classes/select_{cid}",
+            f"execute if score @s sr_tmp matches 1.. at @e[type=minecraft:marker,tag=sr_roster_chest,distance=..10] run function {NS}:cottage/fill_roster",
+        ]
+    w_text(FN / "cottage/check_roster_pick.mcfunction", "\n".join(roster_watch))
+
+    # Starter Cottage Builder (11x11 cozy furnished cabin placed in front of player: x=-5..5, z=2..12)
+    c = [
+        "# Build cozy Refugio Soulbound (11x11) at ~ ~ ~ (offset z=2..12)",
+        # Clear area & lay stone brick foundation + porch
+        "fill ~-5 ~0 ~1 ~5 ~7 ~12 minecraft:air",
+        "fill ~-5 ~-1 ~2 ~5 ~-1 ~12 minecraft:stone_bricks",
+        "fill ~-2 ~-1 ~1 ~2 ~-1 ~1 minecraft:stone_bricks",
+        # Warm oak interior floor + cozy pink/white rug
+        "fill ~-4 ~-1 ~3 ~4 ~-1 ~11 minecraft:oak_planks",
+        "fill ~-2 ~-1 ~5 ~2 ~-1 ~9 minecraft:white_wool",
+        "fill ~-1 ~-1 ~6 ~1 ~-1 ~8 minecraft:pink_wool",
+        # Walls (oak planks hollow box) + spruce corner pillars
+        "fill ~-5 ~0 ~2 ~5 ~3 ~12 minecraft:oak_planks hollow",
+        "fill ~-4 ~0 ~3 ~4 ~3 ~11 minecraft:air",
+        "fill ~-5 ~0 ~2 ~-5 ~4 ~2 minecraft:spruce_log",
+        "fill ~5 ~0 ~2 ~5 ~4 ~2 minecraft:spruce_log",
+        "fill ~-5 ~0 ~12 ~-5 ~4 ~12 minecraft:spruce_log",
+        "fill ~5 ~0 ~12 ~5 ~4 ~12 minecraft:spruce_log",
+        # Panoramic glass windows on all 4 walls
+        "fill ~-3 ~1 ~2 ~-2 ~2 ~2 minecraft:glass_pane",
+        "fill ~2 ~1 ~2 ~3 ~2 ~2 minecraft:glass_pane",
+        "fill ~-5 ~1 ~5 ~-5 ~2 ~9 minecraft:glass_pane",
+        "fill ~5 ~1 ~5 ~5 ~2 ~9 minecraft:glass_pane",
+        "fill ~-2 ~1 ~12 ~2 ~2 ~12 minecraft:glass_pane",
+        # Front entrance open archway + oak doors
+        "fill ~-1 ~0 ~2 ~0 ~2 ~2 minecraft:air",
+        "setblock ~-1 ~0 ~2 minecraft:oak_door[facing=south,hinge=left,half=lower]",
+        "setblock ~-1 ~1 ~2 minecraft:oak_door[facing=south,hinge=left,half=upper]",
+        "setblock ~0 ~0 ~2 minecraft:oak_door[facing=south,hinge=right,half=lower]",
+        "setblock ~0 ~1 ~2 minecraft:oak_door[facing=south,hinge=right,half=upper]",
+        # Pitched cozy spruce roof
+        "fill ~-5 ~4 ~2 ~5 ~4 ~12 minecraft:spruce_planks",
+        "fill ~-4 ~5 ~3 ~4 ~5 ~11 minecraft:spruce_planks",
+        "fill ~-3 ~6 ~4 ~3 ~6 ~10 minecraft:spruce_slab",
+        "fill ~-4 ~4 ~3 ~4 ~4 ~11 minecraft:air",
+        # Exterior Star Lanterns & Love Mailbox
+        f"setblock ~-2 ~2 ~1 {NS}:star_lantern",
+        f"setblock ~2 ~2 ~1 {NS}:star_lantern",
+        f"setblock ~0 ~5 ~7 {NS}:star_lantern",
+        f"setblock ~3 ~0 ~1 {NS}:love_mailbox",
+        # Center: Soulbound Enchanted Campfire + cozy seats
+        f"setblock ~0 ~0 ~7 {NS}:enchanted_campfire",
+        "setblock ~-1 ~0 ~7 minecraft:oak_stairs[facing=east]",
+        "setblock ~1 ~0 ~7 minecraft:oak_stairs[facing=west]",
+        # Cozy Couple Bedroom corner (North-West): 2 beds side-by-side + Plushies + Couple Frame!
+        "setblock ~-3 ~0 ~10 minecraft:pink_bed[facing=south,part=head]",
+        "setblock ~-3 ~0 ~9 minecraft:pink_bed[facing=south,part=foot]",
+        "setblock ~-2 ~0 ~10 minecraft:light_blue_bed[facing=south,part=head]",
+        "setblock ~-2 ~0 ~9 minecraft:light_blue_bed[facing=south,part=foot]",
+        "setblock ~-4 ~0 ~10 minecraft:oak_slab[type=top]",
+        f"setblock ~-4 ~1 ~10 {NS}:cat_plushie",
+        "setblock ~-1 ~0 ~10 minecraft:oak_slab[type=top]",
+        f"setblock ~-1 ~1 ~10 {NS}:bear_plushie",
+        f"setblock ~0 ~2 ~11 {NS}:couple_frame",
+        # East RPG Altar + Mana Block + SMASH ROSTER BARREL!
+        f"setblock ~3 ~0 ~7 {NS}:altar_rpg",
+        f"setblock ~3 ~0 ~8 {NS}:mana_crystal_block",
+        "setblock ~3 ~0 ~6 minecraft:bookshelf",
+        "setblock ~3 ~1 ~6 minecraft:bookshelf",
+        "setblock ~3 ~1 ~8 minecraft:bookshelf",
+        f'setblock ~3 ~1 ~7 minecraft:barrel[facing=west]{{CustomName:{to_snbt({"text":"⚔ ROSTER DE CLASES (SMASH) ⚔","color":"gold","bold":True})}}}',
+        "kill @e[type=minecraft:marker,tag=sr_roster_chest,distance=..15]",
+        "summon minecraft:marker ~3 ~1 ~7 {Tags:[\"sr_roster_chest\"]}",
+        f"execute positioned ~3 ~1 ~7 run function {NS}:cottage/fill_roster",
+        # West Workshop + Stocked Welcome Chest!
+        "setblock ~-4 ~0 ~6 minecraft:crafting_table",
+        "setblock ~-4 ~0 ~7 minecraft:furnace[facing=east]",
+        f'setblock ~-4 ~0 ~8 minecraft:chest[facing=east]{{CustomName:{to_snbt({"text":"🎁 Cofre de Bienvenida Soulbound","color":"light_purple","bold":True})}}}',
+        f"item replace block ~-4 ~0 ~8 container.0 with {NS}:cozy_coffee 8",
+        f"item replace block ~-4 ~0 ~8 container.1 with {NS}:strawberry_cake 8",
+        f"item replace block ~-4 ~0 ~8 container.2 with {NS}:spicy_ramen 8",
+        f"item replace block ~-4 ~0 ~8 container.3 with {NS}:hot_chocolate 8",
+        f"item replace block ~-4 ~0 ~8 container.4 with {NS}:mana_potion 8",
+        f"item replace block ~-4 ~0 ~8 container.5 with {NS}:mana_crystal 16",
+        f"item replace block ~-4 ~0 ~8 container.6 with {NS}:respec_scroll 2",
+        f"item replace block ~-4 ~0 ~8 container.7 with {NS}:love_letter 8",
+        "item replace block ~-4 ~0 ~8 container.9 with minecraft:iron_sword 2",
+        "item replace block ~-4 ~0 ~8 container.10 with minecraft:iron_pickaxe 2",
+        "item replace block ~-4 ~0 ~8 container.11 with minecraft:iron_axe 2",
+        "item replace block ~-4 ~0 ~8 container.12 with minecraft:torch 32",
+        "item replace block ~-4 ~0 ~8 container.13 with minecraft:bread 24",
+        "item replace block ~-4 ~0 ~8 container.14 with minecraft:oak_log 32",
+        # Celebratory spawn VFX & Smash Title!
+        "particle minecraft:totem_of_undying ~0 ~2 ~7 3.0 1.5 3.0 0.1 60 force",
+        "particle minecraft:heart ~0 ~2 ~7 2.5 1.5 2.5 0.1 30 force",
+        "playsound minecraft:ui.toast.challenge_complete player @a[distance=..32] ~ ~ ~ 1 1.1",
+        'title @s times 5 45 15',
+        f'title @s title {to_snbt({"text":"🏠 REFUGIO SOULBOUND","color":"gold","bold":True})}',
+        f'title @s subtitle {to_snbt({"text":"¡Abre el Barril del Altar para elegir clase o el Cofre de Bienvenida!","color":"light_purple"})}',
+        tellraw("@a", {"text": "🏠♥ ¡Cabaña Inicial construida! Incluye Cofre Roster de Clases, Cofre de Bienvenida, 2 camas, Fogata Mágica y Peluches.", "color": "green", "bold": True}),
+    ]
+    w_text(FN / "cottage/build.mcfunction", "\n".join(c))
+
+
 def build_player_init() -> None:
     lines = [
         "scoreboard players set @s sr_init 1",
+        # Assign personal Player ID (1 or 2) for personal Mana Bossbars!
+        "scoreboard players add #global sr_next_pid 1",
+        "execute if score #global sr_next_pid matches 3.. run scoreboard players set #global sr_next_pid 1",
+        "scoreboard players operation @s sr_pid = #global sr_next_pid",
         "scoreboard players set @s sr_level 1",
         "scoreboard players set @s sr_xp 0",
         "scoreboard players set @s sr_xp_next 100",
@@ -370,12 +705,16 @@ def build_player_init() -> None:
         "scoreboard players operation @s sr_kills_prev = @s sr_kills",
         "scoreboard players operation @s sr_dmg_prev = @s sr_dmg",
         "scoreboard players operation @s sr_walk_prev = @s sr_walk",
+        "title @s times 8 55 15",
+        f'title @s title {to_snbt({"text":"✦ SOULBOUND RPG ✦","color":"gold","bold":True})}',
+        f'title @s subtitle {to_snbt({"text":"¡Clic derecho en tu Grimorio Visual para elegir clase y crear tu cabaña!","color":"light_purple"})}',
         f"function {NS}:rpg/give_kit",
         f"function {NS}:ui/hub",
     ]
     w_text(FN / "rpg/init_player.mcfunction", "\n".join(lines))
 
     kit = [
+        f"function {NS}:rpg/give_grimoire_book",
         f"give @s {NS}:rpg_grimoire 1",
         f"give @s {NS}:soul_ring 1",
         f"give @s {NS}:duo_pouch 1",
@@ -387,8 +726,9 @@ def build_player_init() -> None:
         tellraw(
             "@s",
             [
-                {"text": "🎁 Kit inicial v2.0 entregado. ", "color": "gold", "bold": True},
-                {"text": "Empiezas con 3 SP y 4 Puntos de Atributo. ¡Sostén el Grimorio y pulsa Shift!", "color": "yellow"},
+                {"text": "🎁 Kit inicial v2.1 entregado! ", "color": "gold", "bold": True},
+                {"text": "Haz clic derecho en el Libro Grimorio Visual o pulsa ", "color": "white"},
+                tr_btn("[🏠 Crear Cabaña Inicial]", "green", 506, "Construye el Refugio Soulbound con Roster visual y cofre"),
             ],
         ),
     ]
@@ -447,6 +787,8 @@ def build_ui_menus() -> None:
                 {"score": {"name": "@s", "objective": "sr_active_slot"}, "color": "aqua", "bold": True},
                 {"text": "  "},
                 tr_btn("[🔄 Cambiar Ranura 1/2/3]", "yellow", 11, "Cambia entre tus 3 hechizos rápidos equipados", bold=False),
+                {"text": "  "},
+                tr_btn("[🏠 Crear Cabaña]", "green", 506, "Construye el Refugio Soulbound con Roster visual y cofre", bold=True),
             ],
         ),
         tellraw("@s", {"text": "════════════════════════════════════════════", "color": "light_purple"}),
@@ -1175,8 +1517,8 @@ def build_classes_and_stats() -> None:
     ]
     w_text(FN / "rpg/respec.mcfunction", "\n".join(respec))
 
-    # Select Class 1..10
-    for cid, name, color, desc, sig_spell, emblem, weapon in CLASSES:
+    # Select Class 1..10 (with Smash Bros Ultimate Challenger Splash!)
+    for cid, name, color, desc, sig_spell, emblem, weapon, tagline in CLASSES:
         lines = [
             f"scoreboard players set @s sr_class {cid}",
             f"scoreboard players set @s sr_slot1 {sig_spell}",
@@ -1187,8 +1529,11 @@ def build_classes_and_stats() -> None:
             f"execute if entity @s[tag=!sr_got_c{cid}] run give @s {NS}:{weapon} 1",
             f"tag @s add sr_got_c{cid}",
         ] + spawn_vfx_cmds("sr_vfx_lvlup", 18) + [
-            "playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.1",
-            tellraw("@s", [{"text": f"⚔ ¡Ahora eres {name}! ", "color": color, "bold": True}, {"text": desc, "color": "white"}]),
+            "title @s times 5 40 12",
+            f'title @s title {to_snbt({"text":f"⚔ {name.upper()}","color":color,"bold":True})}',
+            f'title @s subtitle {to_snbt({"text":f"« {tagline} » — ¡LISTO PARA COMBATIR!","color":"gold"})}',
+            "playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15",
+            tellraw("@s", [{"text": f"⚔ ¡LUCHADOR ELEGIDO: {name.upper()}! ", "color": color, "bold": True}, {"text": desc, "color": "white"}]),
         ]
         w_text(FN / f"classes/select_{cid}.mcfunction", "\n".join(lines))
 
@@ -1380,6 +1725,9 @@ def build_spells() -> None:
             "scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0",
             "execute anchored eyes positioned ^ ^ ^1.2 rotated as @s run tp @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] ~ ~ ~ ~ ~",
             "tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new",
+            "title @a[distance=..28] times 4 28 10",
+            f'title @a[distance=..28] title {to_snbt({"text":"💜 FINAL SMASH: AGUJERO NEGRO","color":"dark_purple","bold":True})}',
+            f'title @a[distance=..28] subtitle {to_snbt({"text":"¡SINGULARIDAD GRAVITACIONAL!","color":"light_purple"})}',
             "playsound minecraft:entity.enderman.stare player @a[distance=..24] ~ ~ ~ 0.6 1.5",
             tellraw("@s", {"text": "💜 ¡Orbe Gravitacional abre un Agujero Negro!", "color": "dark_purple", "bold": True}),
         ],
@@ -1389,6 +1737,9 @@ def build_spells() -> None:
             tellraw("@s", {"text": "🌿 ¡Santuario del Bosque florece alrededor!", "color": "green", "bold": True}),
         ],
         "chrono_bubble": spawn_vfx_cmds("sr_vfx_chrono", 35) + [
+            "title @a[distance=..28] times 4 28 10",
+            f'title @a[distance=..28] title {to_snbt({"text":"⏳ FINAL SMASH: CRONO-ESFERA","color":"aqua","bold":True})}',
+            f'title @a[distance=..28] subtitle {to_snbt({"text":"¡EL TIEMPO SE DETIENE PARA TUS ENEMIGOS!","color":"yellow"})}',
             "playsound minecraft:block.beacon.activate player @a[distance=..24] ~ ~ ~ 0.9 1.5",
             tellraw("@s", {"text": "⏳ ¡Burbuja Temporal congela el tiempo a tus enemigos!", "color": "aqua", "bold": True}),
         ],
@@ -1413,6 +1764,9 @@ def build_spells() -> None:
             "scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 35",
             "scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0",
             "tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new",
+            "title @a[distance=..32] times 4 28 10",
+            f'title @a[distance=..32] title {to_snbt({"text":"🌟 FINAL SMASH: LLUVIA ESTELAR","color":"yellow","bold":True})}',
+            f'title @a[distance=..32] subtitle {to_snbt({"text":"¡LAS ESTRELLAS CAEN DEL FIRMAMENTO!","color":"aqua"})}',
             "playsound minecraft:ui.toast.challenge_complete player @a[distance=..32] ~ ~ ~ 0.8 1.5",
             tellraw("@s", {"text": "🌟 ¡LLUVIA ESTELAR desciende del firmamento!", "color": "yellow", "bold": True}),
         ],
@@ -1446,6 +1800,9 @@ def build_spells() -> None:
             "scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new] sr_vfx_life 30",
             "scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new] sr_vfx_step 0",
             "tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new",
+            "title @a times 5 35 12",
+            f'title @a title {to_snbt({"text":"🔥 FINAL SMASH: FÉNIX DUAL 🔥","color":"gold","bold":True})}',
+            f'title @a subtitle {to_snbt({"text":"¡RENACIMIENTO Y FUEGO SAGRADO DE LA PAREJA!","color":"light_purple"})}',
             "playsound minecraft:entity.ender_dragon.growl player @a ~ ~ ~ 0.6 1.3",
             tellraw("@a", {"text": "🔥♥ ¡FÉNIX DUAL! Alas de fuego sagrado envuelven a ambos.", "color": "gold", "bold": True}),
         ],
@@ -1922,6 +2279,7 @@ def build_rpg_loop_and_hud() -> None:
         f"execute if score @s sr_act matches 503 run function {NS}:duo/pouch_use",
         f"execute if score @s sr_act matches 504 run function {NS}:duo/love_letter",
         f"execute if score @s sr_act matches 505 run function {NS}:duo/quest_next",
+        f"execute if score @s sr_act matches 506 run function {NS}:cottage/build",
     ]
     for cid, *_ in CLASSES:
         trig.append(f"execute if score @s sr_act matches {100 + cid} run function {NS}:classes/select_{cid}")
@@ -1985,6 +2343,8 @@ def build_rpg_loop_and_hud() -> None:
         "execute if score @s sr_downed matches 1.. run scoreboard players remove @s sr_downed 1",
         f"execute if score @s sr_downed matches 1.. if entity @a[tag=sr_partner,distance=0.1..3.5] run function {NS}:duo/revive_now",
         f"execute if entity @s[tag=sr_partner] if score @s sr_downed matches 0 if score @s sr_cd_revive matches 0 if score @s sr_hp matches 1..4 if entity @a[tag=sr_partner,distance=0.1..80] run function {NS}:duo/enter_downed",
+        # Roster Barrel Chest GUI interaction check
+        f"execute if entity @e[type=minecraft:marker,tag=sr_roster_chest,distance=..8] run function {NS}:cottage/check_roster_pick",
     ]
     w_text(FN / "rpg/player_tick.mcfunction", "\n".join(player_tick))
 
@@ -2087,11 +2447,33 @@ def build_rpg_loop_and_hud() -> None:
     ]
     w_text(FN / "rpg/player_1hz.mcfunction", "\n".join(player_1hz))
 
+    # Update graphical Bossbars (personal Mana P1/P2 + shared Couple Quest/Bond)
+    w_text(
+        FN / "hud/bossbars.mcfunction",
+        "\n".join(
+            [
+                f"bossbar set {NS}:mana_p1 players @a[scores={{sr_pid=1,sr_hud_off=0}}]",
+                f"bossbar set {NS}:mana_p2 players @a[scores={{sr_pid=2,sr_hud_off=0}}]",
+                f"bossbar set {NS}:couple players @a[scores={{sr_hud_off=0}}]",
+                f"execute as @a[scores={{sr_pid=1}},limit=1] store result bossbar {NS}:mana_p1 max run scoreboard players get @s sr_mana_max",
+                f"execute as @a[scores={{sr_pid=1}},limit=1] store result bossbar {NS}:mana_p1 value run scoreboard players get @s sr_mana",
+                f"execute as @a[scores={{sr_pid=2}},limit=1] store result bossbar {NS}:mana_p2 max run scoreboard players get @s sr_mana_max",
+                f"execute as @a[scores={{sr_pid=2}},limit=1] store result bossbar {NS}:mana_p2 value run scoreboard players get @s sr_mana",
+                f"execute store result bossbar {NS}:couple max run scoreboard players get #quest sr_quest_goal",
+                f"execute store result bossbar {NS}:couple value run scoreboard players get #quest sr_quest_prog",
+            ]
+        ),
+    )
+
     tick = [
-        "# Soulbound RPG v2.0 main tick (20Hz)",
+        "# Soulbound RPG v2.1 main tick (20Hz)",
         "scoreboard players add #global sr_tick20 1",
         f"function {NS}:vfx/tick",
         f"execute as @a at @s run function {NS}:rpg/player_tick",
+        f"execute if score #global sr_tick20 matches 5 run function {NS}:hud/bossbars",
+        f"execute if score #global sr_tick20 matches 10 run function {NS}:hud/bossbars",
+        f"execute if score #global sr_tick20 matches 15 run function {NS}:hud/bossbars",
+        f"execute if score #global sr_tick20 matches 20.. run function {NS}:hud/bossbars",
         f"execute if score #global sr_tick20 matches 20.. as @a at @s run function {NS}:rpg/player_1hz",
         f"execute if score #global sr_tick20 matches 20.. if score #quest sr_quest_prog >= #quest sr_quest_goal run function {NS}:duo/quest_complete",
         "execute if score #global sr_tick20 matches 20.. run scoreboard players set #global sr_tick20 0",
@@ -2106,6 +2488,8 @@ def main() -> None:
         shutil.rmtree(PRED)
     build_predicates()
     build_load_and_tags()
+    build_grimoire_book()
+    build_cottage_and_roster()
     build_player_init()
     build_ui_menus()
     build_vfx_engine()
@@ -2117,7 +2501,7 @@ def main() -> None:
     build_rpg_loop_and_hud()
     mc_count = len(list(FN.rglob("*.mcfunction")))
     pr_count = len(list(PRED.rglob("*.json")))
-    print(f"Generated Datapack v2.0: {mc_count} functions, {pr_count} predicates in {DP}")
+    print(f"Generated Datapack v2.1: {mc_count} functions, {pr_count} predicates in {DP}")
 
 
 if __name__ == "__main__":

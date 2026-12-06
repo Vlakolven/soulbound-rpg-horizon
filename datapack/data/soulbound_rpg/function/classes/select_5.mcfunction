@@ -10,5 +10,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["sr_vfx","sr_vfx_new","sr_vfx_lvlup"]}
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 18
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
-playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.1
-tellraw @s [{"text": "⚔ ¡Ahora eres Asesino! ", "color": "dark_purple", "bold": true}, {"text": "Sigilo letal: Velocidad II agachado, Daga Sombría. Insignia: Paso Sombrío", "color": "white"}]
+title @s times 5 40 12
+title @s title {text:"⚔ ASESINO",color:"dark_purple",bold:true}
+title @s subtitle {text:"« SOMBRA RELÁMPAGO » — ¡LISTO PARA COMBATIR!",color:"gold"}
+playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
+tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: ASESINO! ", "color": "dark_purple", "bold": true}, {"text": "Sigilo letal: Velocidad II agachado, Daga Sombría. Insignia: Paso Sombrío", "color": "white"}]

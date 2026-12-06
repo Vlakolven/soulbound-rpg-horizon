@@ -33,5 +33,8 @@ execute at @a[tag=sr_partner,distance=0.1..100] rotated as @a[tag=sr_partner,dis
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new] sr_vfx_life 30
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
+title @a times 5 35 12
+title @a title {text:"🔥 FINAL SMASH: FÉNIX DUAL 🔥",color:"gold",bold:true}
+title @a subtitle {text:"¡RENACIMIENTO Y FUEGO SAGRADO DE LA PAREJA!",color:"light_purple"}
 playsound minecraft:entity.ender_dragon.growl player @a ~ ~ ~ 0.6 1.3
 tellraw @a {"text": "🔥♥ ¡FÉNIX DUAL! Alas de fuego sagrado envuelven a ambos.", "color": "gold", "bold": true}

@@ -10,5 +10,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["sr_vfx","sr_vfx_new","sr_vfx_lvlup"]}
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 18
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
-playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.1
-tellraw @s [{"text": "⚔ ¡Ahora eres Cronomante! ", "color": "blue", "bold": true}, {"text": "Señor del tiempo: +40 Maná, -20% cooldown. Insignia: Burbuja Temporal", "color": "white"}]
+title @s times 5 40 12
+title @s title {text:"⚔ CRONOMANTE",color:"blue",bold:true}
+title @s subtitle {text:"« MAESTRO DEL TIEMPO » — ¡LISTO PARA COMBATIR!",color:"gold"}
+playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
+tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: CRONOMANTE! ", "color": "blue", "bold": true}, {"text": "Señor del tiempo: +40 Maná, -20% cooldown. Insignia: Burbuja Temporal", "color": "white"}]

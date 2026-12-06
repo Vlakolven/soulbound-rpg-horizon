@@ -18,5 +18,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["sr_vfx","sr_vfx_new","sr_vfx_chrono"]}
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 35
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
+title @a[distance=..28] times 4 28 10
+title @a[distance=..28] title {text:"⏳ FINAL SMASH: CRONO-ESFERA",color:"aqua",bold:true}
+title @a[distance=..28] subtitle {text:"¡EL TIEMPO SE DETIENE PARA TUS ENEMIGOS!",color:"yellow"}
 playsound minecraft:block.beacon.activate player @a[distance=..24] ~ ~ ~ 0.9 1.5
 tellraw @s {"text": "⏳ ¡Burbuja Temporal congela el tiempo a tus enemigos!", "color": "aqua", "bold": true}

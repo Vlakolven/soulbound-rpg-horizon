@@ -18,5 +18,8 @@ execute anchored eyes positioned ^ ^ ^7 run summon minecraft:marker ~ ~ ~ {Tags:
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 35
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
+title @a[distance=..32] times 4 28 10
+title @a[distance=..32] title {text:"🌟 FINAL SMASH: LLUVIA ESTELAR",color:"yellow",bold:true}
+title @a[distance=..32] subtitle {text:"¡LAS ESTRELLAS CAEN DEL FIRMAMENTO!",color:"aqua"}
 playsound minecraft:ui.toast.challenge_complete player @a[distance=..32] ~ ~ ~ 0.8 1.5
 tellraw @s {"text": "🌟 ¡LLUVIA ESTELAR desciende del firmamento!", "color": "yellow", "bold": true}

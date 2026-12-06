@@ -10,5 +10,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["sr_vfx","sr_vfx_new","sr_vfx_lvlup"]}
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 18
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
-playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.1
-tellraw @s [{"text": "⚔ ¡Ahora eres Nigromante! ", "color": "dark_aqua", "bold": true}, {"text": "Magia oscura: +30 Maná, robo de vida al matar. Insignia: Cosecha de Almas", "color": "white"}]
+title @s times 5 40 12
+title @s title {text:"⚔ NIGROMANTE",color:"dark_aqua",bold:true}
+title @s subtitle {text:"« COSECHADOR DE ALMAS » — ¡LISTO PARA COMBATIR!",color:"gold"}
+playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
+tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: NIGROMANTE! ", "color": "dark_aqua", "bold": true}, {"text": "Magia oscura: +30 Maná, robo de vida al matar. Insignia: Cosecha de Almas", "color": "white"}]

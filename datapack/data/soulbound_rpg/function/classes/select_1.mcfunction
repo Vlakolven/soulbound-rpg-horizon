@@ -10,5 +10,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["sr_vfx","sr_vfx_new","sr_vfx_lvlup"]}
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_life 18
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
-playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.1
-tellraw @s [{"text": "⚔ ¡Ahora eres Guerrero! ", "color": "red", "bold": true}, {"text": "Tanque melee: +6 HP, Resistencia, Espada Solar. Insignia: Grito de Guerra", "color": "white"}]
+title @s times 5 40 12
+title @s title {text:"⚔ GUERRERO",color:"red",bold:true}
+title @s subtitle {text:"« TANQUE DE VANGUARDIA » — ¡LISTO PARA COMBATIR!",color:"gold"}
+playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
+tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: GUERRERO! ", "color": "red", "bold": true}, {"text": "Tanque melee: +6 HP, Resistencia, Espada Solar. Insignia: Grito de Guerra", "color": "white"}]

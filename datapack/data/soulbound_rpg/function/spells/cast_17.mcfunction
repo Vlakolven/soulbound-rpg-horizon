@@ -19,5 +19,8 @@ scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_l
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 execute anchored eyes positioned ^ ^ ^1.2 rotated as @s run tp @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] ~ ~ ~ ~ ~
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
+title @a[distance=..28] times 4 28 10
+title @a[distance=..28] title {text:"💜 FINAL SMASH: AGUJERO NEGRO",color:"dark_purple",bold:true}
+title @a[distance=..28] subtitle {text:"¡SINGULARIDAD GRAVITACIONAL!",color:"light_purple"}
 playsound minecraft:entity.enderman.stare player @a[distance=..24] ~ ~ ~ 0.6 1.5
 tellraw @s {"text": "💜 ¡Orbe Gravitacional abre un Agujero Negro!", "color": "dark_purple", "bold": true}

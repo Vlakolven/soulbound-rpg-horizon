@@ -2,6 +2,7 @@
 kill @e[tag=sr_vfx]
 kill @e[tag=sr_vfx_disp]
 scoreboard objectives add sr_init dummy
+scoreboard objectives add sr_pid dummy
 scoreboard objectives add sr_menu trigger
 scoreboard objectives add sr_act trigger
 scoreboard objectives add sr_hud_off dummy
@@ -94,10 +95,26 @@ scoreboard objectives add sr_sk_a3 dummy
 scoreboard objectives add sr_sk_a4 dummy
 scoreboard objectives add sr_sk_a5 dummy
 scoreboard players add #global sr_tick20 0
+scoreboard players add #global sr_next_pid 0
 scoreboard players add #quest sr_quest_id 0
 scoreboard players add #couple sr_bond_lvl 1
 scoreboard players add #couple sr_bond_xp 0
+bossbar add soulbound_rpg:mana_p1 {"text":"💧 MANÁ ARCANO","color":"aqua","bold":true}
+bossbar set soulbound_rpg:mana_p1 color blue
+bossbar set soulbound_rpg:mana_p1 style notched_10
+bossbar set soulbound_rpg:mana_p1 max 100
+bossbar set soulbound_rpg:mana_p1 value 100
+bossbar add soulbound_rpg:mana_p2 {"text":"💧 MANÁ ARCANO","color":"aqua","bold":true}
+bossbar set soulbound_rpg:mana_p2 color blue
+bossbar set soulbound_rpg:mana_p2 style notched_10
+bossbar set soulbound_rpg:mana_p2 max 100
+bossbar set soulbound_rpg:mana_p2 value 100
+bossbar add soulbound_rpg:couple {"text":"♥ RETO & VÍNCULO DE PAREJA","color":"light_purple","bold":true}
+bossbar set soulbound_rpg:couple color pink
+bossbar set soulbound_rpg:couple style notched_10
+bossbar set soulbound_rpg:couple max 10
+bossbar set soulbound_rpg:couple value 0
 execute unless score #quest sr_quest_id matches 1..6 run function soulbound_rpg:duo/quest_next
 scoreboard players enable @a sr_menu
 scoreboard players enable @a sr_act
-tellraw @a [{"text": "✦ Soulbound RPG v2.0 ", "color": "light_purple", "bold": true}, {"text": "(10 Clases • 30 Habilidades • 24 Hechizos Animados) ", "color": "gray"}, {"text": "[Abrir Menú]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Haz clic o escribe /trigger sr_menu"}}, {"text": " ", "color": "gray"}, {"text": "[Kit Inicial]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Recibe Grimorio, Anillo, Bolsa y Varita"}}]
+tellraw @a [{"text": "✦ Soulbound RPG v2.1 ", "color": "light_purple", "bold": true}, {"text": "(UI Smash • Grimorio Visual • Cabaña Inicial) ", "color": "gray"}, {"text": "[Abrir Menú]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Haz clic o escribe /trigger sr_menu"}}, {"text": " "}, {"text": "[🏠 Cabaña Inicial]", "color": "green", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 506"}, "hover_event": {"action": "show_text", "value": "Construye el Refugio Soulbound con Roster visual y cofre"}}, {"text": " "}, {"text": "[📖 Grimorio]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Recibe tu Libro Grimorio visual y kit inicial"}}]

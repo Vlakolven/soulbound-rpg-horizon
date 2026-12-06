@@ -1,4 +1,7 @@
 scoreboard players set @s sr_init 1
+scoreboard players add #global sr_next_pid 1
+execute if score #global sr_next_pid matches 3.. run scoreboard players set #global sr_next_pid 1
+scoreboard players operation @s sr_pid = #global sr_next_pid
 scoreboard players set @s sr_level 1
 scoreboard players set @s sr_xp 0
 scoreboard players set @s sr_xp_next 100
@@ -29,5 +32,8 @@ scoreboard players set @s sr_meteor_air 0
 scoreboard players operation @s sr_kills_prev = @s sr_kills
 scoreboard players operation @s sr_dmg_prev = @s sr_dmg
 scoreboard players operation @s sr_walk_prev = @s sr_walk
+title @s times 8 55 15
+title @s title {text:"✦ SOULBOUND RPG ✦",color:"gold",bold:true}
+title @s subtitle {text:"¡Clic derecho en tu Grimorio Visual para elegir clase y crear tu cabaña!",color:"light_purple"}
 function soulbound_rpg:rpg/give_kit
 function soulbound_rpg:ui/hub
