@@ -1,0 +1,14 @@
+particle minecraft:soul ~3.82 ~0.7 ~1.18 0 0 0 0.03 2 force
+particle minecraft:soul ~2.93 ~0.7 ~2.72 0 0 0 0.03 2 force
+particle minecraft:soul ~1.46 ~0.7 ~3.72 0 0 0 0.03 2 force
+particle minecraft:soul ~-0.3 ~0.7 ~3.99 0 0 0 0.03 2 force
+particle minecraft:soul ~-2.0 ~0.7 ~3.46 0 0 0 0.03 2 force
+particle minecraft:soul ~-3.31 ~0.7 ~2.25 0 0 0 0.03 2 force
+particle minecraft:soul ~-3.96 ~0.7 ~0.59 0 0 0 0.03 2 force
+particle minecraft:soul ~-3.82 ~0.7 ~-1.18 0 0 0 0.03 2 force
+particle minecraft:soul ~-2.93 ~0.7 ~-2.72 0 0 0 0.03 2 force
+particle minecraft:soul ~-1.46 ~0.7 ~-3.72 0 0 0 0.03 2 force
+particle minecraft:soul ~0.3 ~0.7 ~-3.99 0 0 0 0.03 2 force
+particle minecraft:soul ~2.0 ~0.7 ~-3.46 0 0 0 0.03 2 force
+particle minecraft:soul ~3.31 ~0.7 ~-2.25 0 0 0 0.03 2 force
+particle minecraft:soul ~3.96 ~0.7 ~-0.59 0 0 0 0.03 2 force

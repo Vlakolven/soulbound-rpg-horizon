@@ -25,10 +25,19 @@
   "item.soulbound_rpg.paladin_emblem": "Emblema de Paladín",
   "item.soulbound_rpg.necro_emblem": "Emblema de Nigromante",
   "item.soulbound_rpg.bard_emblem": "Emblema de Bardo",
+  "item.soulbound_rpg.druid_emblem": "Emblema de Druida",
+  "item.soulbound_rpg.chrono_emblem": "Emblema de Cronomante",
+  "item.soulbound_rpg.chrono_hourglass": "Reloj de Arena Cronomante",
+  "item.soulbound_rpg.druid_staff": "Bastón del Bosque",
+  "item.soulbound_rpg.gravity_orb": "Orbe Gravitacional",
+  "item.soulbound_rpg.storm_tome": "Tomo de Tormentas",
+  "item.soulbound_rpg.respec_scroll": "Pergamino de Reinicio RPG",
   "block.soulbound_rpg.altar_rpg": "Altar de Clases Soulbound",
   "block.soulbound_rpg.mana_crystal_block": "Bloque de Cristal de Maná",
   "block.soulbound_rpg.cat_plushie": "Peluche de Gatito",
   "block.soulbound_rpg.bear_plushie": "Peluche de Osito",
   "block.soulbound_rpg.couple_frame": "Cuadro de Pareja",
-  "block.soulbound_rpg.love_mailbox": "Buzón de Cartas de Amor"
+  "block.soulbound_rpg.love_mailbox": "Buzón de Cartas de Amor",
+  "block.soulbound_rpg.enchanted_campfire": "Fogata Mágica de Pareja",
+  "block.soulbound_rpg.star_lantern": "Farol Estelar Mágico"
 }

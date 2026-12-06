@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GMG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "M": "soulbound_rpg:mana_crystal"
+  },
+  "result": {
+    "id": "soulbound_rpg:star_lantern",
+    "count": 2
+  }
+}

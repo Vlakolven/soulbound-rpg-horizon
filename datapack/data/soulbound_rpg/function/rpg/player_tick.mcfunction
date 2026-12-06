@@ -1,4 +1,3 @@
-# Init new players
 execute unless score @s sr_init matches 1.. run function soulbound_rpg:rpg/init_player
 execute if score @s sr_menu matches 1.. run function soulbound_rpg:trigger/handle
 execute if score @s sr_act matches 1.. run function soulbound_rpg:trigger/handle
@@ -7,6 +6,19 @@ execute if score @s sr_cd_ring matches 1.. run scoreboard players remove @s sr_c
 execute if score @s sr_cd_revive matches 1.. run scoreboard players remove @s sr_cd_revive 1
 execute if score @s sr_cd_pouch matches 1.. run scoreboard players remove @s sr_cd_pouch 1
 execute if score @s sr_cd_combo matches 1.. run scoreboard players remove @s sr_cd_combo 1
+execute if score @s sr_trail_dash matches 1.. run particle minecraft:cloud ~ ~0.4 ~ 0.25 0.15 0.25 0.04 6 force
+execute if score @s sr_trail_dash matches 1.. run particle minecraft:end_rod ~ ~0.6 ~ 0.2 0.2 0.2 0.02 2 force
+execute if score @s sr_trail_dash matches 1.. run scoreboard players remove @s sr_trail_dash 1
+execute if score @s sr_trail_shadow matches 1.. run particle minecraft:squid_ink ~ ~0.8 ~ 0.25 0.4 0.25 0.02 5 force
+execute if score @s sr_trail_shadow matches 1.. run particle minecraft:portal ~ ~0.8 ~ 0.3 0.4 0.3 0.1 6 force
+execute if score @s sr_trail_shadow matches 1.. run scoreboard players remove @s sr_trail_shadow 1
+execute if score @s sr_trail_vortex matches 1.. run function soulbound_rpg:vfx/blade_vortex_tick
+execute if score @s sr_trail_vortex matches 1.. run scoreboard players remove @s sr_trail_vortex 1
+execute if score @s sr_meteor_air matches 1.. run particle minecraft:flame ~ ~0.2 ~ 0.35 0.2 0.35 0.06 10 force
+execute if score @s sr_meteor_air matches 1.. run particle minecraft:lava ~ ~0.2 ~ 0.25 0.2 0.25 0.04 3 force
+execute if score @s sr_meteor_air matches 1.. run scoreboard players remove @s sr_meteor_air 1
+execute if score @s sr_meteor_air matches 1..38 if entity @s[nbt={OnGround:1b}] run function soulbound_rpg:vfx/meteor_land
+execute if score @s sr_meteor_air matches 1 run function soulbound_rpg:vfx/meteor_land
 execute if predicate soulbound_rpg:is_sneaking if score @s sr_sneak_prev matches 0 run function soulbound_rpg:items/on_sneak_tap
 execute if predicate soulbound_rpg:is_sneaking run scoreboard players set @s sr_sneak_prev 1
 execute unless predicate soulbound_rpg:is_sneaking run scoreboard players set @s sr_sneak_prev 0

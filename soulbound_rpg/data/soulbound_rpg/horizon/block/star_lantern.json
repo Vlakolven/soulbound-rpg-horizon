@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:sea_lantern",
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 3.0,
+    "light": 15,
+    "requires_tool": false,
+    "sounds": "minecraft:amethyst_block",
+    "map_color": 30
+  },
+  "item": true
+}

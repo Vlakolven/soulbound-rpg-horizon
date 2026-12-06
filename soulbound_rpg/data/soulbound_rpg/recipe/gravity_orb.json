@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MEM",
+    " M "
+  ],
+  "key": {
+    "M": "soulbound_rpg:mana_crystal",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "soulbound_rpg:gravity_orb",
+    "count": 1
+  }
+}

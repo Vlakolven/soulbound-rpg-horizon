@@ -1,0 +1,10 @@
+execute if score @s sr_vfx_step matches 1 run function soulbound_rpg:vfx/heal_f1
+execute if score @s sr_vfx_step matches 3 run function soulbound_rpg:vfx/heal_f3
+execute if score @s sr_vfx_step matches 5 run function soulbound_rpg:vfx/heal_f5
+execute if score @s sr_vfx_step matches 7 run function soulbound_rpg:vfx/heal_f7
+execute if score @s sr_vfx_step matches 9 run function soulbound_rpg:vfx/heal_f9
+execute if score @s sr_vfx_step matches 11 run function soulbound_rpg:vfx/heal_f11
+execute if score @s sr_vfx_step matches 13 run function soulbound_rpg:vfx/heal_f13
+execute if score @s sr_vfx_step matches 15 run function soulbound_rpg:vfx/heal_f15
+execute if score @s sr_vfx_step matches 17 run function soulbound_rpg:vfx/heal_f17
+execute if score @s sr_vfx_step matches 19 run function soulbound_rpg:vfx/heal_f19

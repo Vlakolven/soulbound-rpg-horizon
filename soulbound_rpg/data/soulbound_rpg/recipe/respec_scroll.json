@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "soulbound_rpg:mana_crystal",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "soulbound_rpg:respec_scroll",
+    "count": 1
+  }
+}

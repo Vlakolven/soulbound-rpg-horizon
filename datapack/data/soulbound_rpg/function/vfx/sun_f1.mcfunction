@@ -1,0 +1,13 @@
+particle minecraft:end_rod ~3.0 ~1.2 ~0.0 0 0 0 0.05 2 force
+particle minecraft:end_rod ~2.6 ~1.2 ~1.5 0 0 0 0.05 2 force
+particle minecraft:end_rod ~1.5 ~1.2 ~2.6 0 0 0 0.05 2 force
+particle minecraft:end_rod ~0.0 ~1.2 ~3.0 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-1.5 ~1.2 ~2.6 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-2.6 ~1.2 ~1.5 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-3.0 ~1.2 ~0.0 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-2.6 ~1.2 ~-1.5 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-1.5 ~1.2 ~-2.6 0 0 0 0.05 2 force
+particle minecraft:end_rod ~-0.0 ~1.2 ~-3.0 0 0 0 0.05 2 force
+particle minecraft:end_rod ~1.5 ~1.2 ~-2.6 0 0 0 0.05 2 force
+particle minecraft:end_rod ~2.6 ~1.2 ~-1.5 0 0 0 0.05 2 force
+particle minecraft:firework ~ ~2 ~ 0.6 0.6 0.6 0.15 20 force

@@ -1,4 +1,3 @@
-# Detect eating cozy foods & mana elixir by tracking stack count drop in mainhand
 scoreboard players set @s sr_tmp 0
 execute if predicate soulbound_rpg:hold_cozy_coffee run scoreboard players set @s sr_tmp 1
 execute if predicate soulbound_rpg:hold_strawberry_cake run scoreboard players set @s sr_tmp 2

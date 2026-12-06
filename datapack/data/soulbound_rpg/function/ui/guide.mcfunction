@@ -1,8 +1,7 @@
-tellraw @s {"text": "══════ 📖 GUÍA RÁPIDA SOULBOUND RPG ══════", "color": "white", "bold": true}
-tellraw @s {"text": "• Menú rápido: /trigger sr_menu  o  Shift con el Grimorio RPG", "color": "yellow"}
-tellraw @s {"text": "• Lanzar hechizo equipado: Shift con la Varita Arcana / Bastón / Daga", "color": "aqua"}
-tellraw @s {"text": "• Teletransporte a tu pareja: Shift con el Anillo de Vínculo", "color": "light_purple"}
-tellraw @s {"text": "• Bolsa Compartida: pon un ítem en mano izquierda + Shift con la Bolsa", "color": "gold"}
-tellraw @s {"text": "• Combo Dúo: Arco Lunar marca enemigos → Espada Solar detona daño extra", "color": "red"}
-tellraw @s {"text": "• Comidas Cozy: come Café, Pastel de Fresa, Ramen o Chocolate para buffs RPG", "color": "green"}
-tellraw @s [{"text": "[Recibir Kit Inicial]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Entregar objetos básicos"}}, {"text": "  "}, {"text": "« Volver", "color": "yellow", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Volver al Hub"}}]
+tellraw @s {"text": "══════ 📖 GUÍA SOULBOUND RPG v2.0 ══════", "color": "white", "bold": true}
+tellraw @s {"text": "• Menú: /trigger sr_menu  o  Shift con el Grimorio RPG", "color": "yellow"}
+tellraw @s {"text": "• Hechizo rápido: Shift con Varita Arcana (3 ranuras configurables!)", "color": "aqua"}
+tellraw @s {"text": "• Reliquias directas (Shift): Bastón Escarcha=Nova, Reloj=Burbuja Temporal, Orbe=Agujero Negro, Tomo=Rayo Encadenado, Bastón Bosque=Santuario, Pluma=Fénix Dual", "color": "light_purple"}
+tellraw @s {"text": "• Fogata Mágica: acércate para regenerar vida y maná rápidamente con corazones", "color": "gold"}
+tellraw @s {"text": "• Pergamino de Reinicio (Shift): devuelve tus SP y Atributos para cambiar de build", "color": "green"}
+tellraw @s [{"text": "[Kit Inicial]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Recibir objetos básicos"}}, {"text": "  "}, {"text": "« Volver", "color": "yellow", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Volver"}}]

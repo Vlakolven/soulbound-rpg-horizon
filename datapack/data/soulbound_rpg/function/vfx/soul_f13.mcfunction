@@ -1,0 +1,11 @@
+particle minecraft:soul_fire_flame ~1.49 ~1.1 ~1.02 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~0.6 ~1.1 ~1.7 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~-0.51 ~1.1 ~1.73 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~-1.43 ~1.1 ~1.1 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~-1.8 ~1.1 ~0.05 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~-1.49 ~1.1 ~-1.02 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~-0.6 ~1.1 ~-1.7 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~0.51 ~1.1 ~-1.73 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~1.43 ~1.1 ~-1.1 0 0 0 0.04 2 force
+particle minecraft:soul_fire_flame ~1.8 ~1.1 ~-0.05 0 0 0 0.04 2 force
+particle minecraft:witch ~ ~1.2 ~ 0.6 0.6 0.6 0.1 20 force

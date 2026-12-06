@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "soulbound_rpg:mana_crystal",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "soulbound_rpg:storm_tome",
+    "count": 1
+  }
+}

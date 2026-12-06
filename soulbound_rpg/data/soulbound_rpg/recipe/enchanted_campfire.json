@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "SFS",
+    "PPP"
+  ],
+  "key": {
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:stick",
+    "F": "minecraft:coal",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "soulbound_rpg:enchanted_campfire",
+    "count": 1
+  }
+}

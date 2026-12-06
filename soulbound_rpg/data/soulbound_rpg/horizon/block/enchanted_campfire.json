@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:glowstone",
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 4.0,
+    "light": 15,
+    "requires_tool": false,
+    "sounds": "minecraft:oak_planks",
+    "map_color": 15
+  },
+  "item": true
+}

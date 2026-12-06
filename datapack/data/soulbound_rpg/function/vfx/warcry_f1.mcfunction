@@ -1,0 +1,12 @@
+particle minecraft:flame ~2.2 ~0.5 ~0.0 0 0 0 0.04 2 force
+particle minecraft:flame ~1.91 ~0.5 ~1.1 0 0 0 0.04 2 force
+particle minecraft:flame ~1.1 ~0.5 ~1.91 0 0 0 0.04 2 force
+particle minecraft:flame ~0.0 ~0.5 ~2.2 0 0 0 0.04 2 force
+particle minecraft:flame ~-1.1 ~0.5 ~1.91 0 0 0 0.04 2 force
+particle minecraft:flame ~-1.91 ~0.5 ~1.1 0 0 0 0.04 2 force
+particle minecraft:flame ~-2.2 ~0.5 ~0.0 0 0 0 0.04 2 force
+particle minecraft:flame ~-1.91 ~0.5 ~-1.1 0 0 0 0.04 2 force
+particle minecraft:flame ~-1.1 ~0.5 ~-1.91 0 0 0 0.04 2 force
+particle minecraft:flame ~-0.0 ~0.5 ~-2.2 0 0 0 0.04 2 force
+particle minecraft:flame ~1.1 ~0.5 ~-1.91 0 0 0 0.04 2 force
+particle minecraft:flame ~1.91 ~0.5 ~-1.1 0 0 0 0.04 2 force

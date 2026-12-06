@@ -1,0 +1,14 @@
+particle minecraft:glow ~4.97 ~1.8 ~1.54 0 0 0 0.05 2 force
+particle minecraft:glow ~3.81 ~1.8 ~3.54 0 0 0 0.05 2 force
+particle minecraft:glow ~1.9 ~1.8 ~4.84 0 0 0 0.05 2 force
+particle minecraft:glow ~-0.39 ~1.8 ~5.19 0 0 0 0.05 2 force
+particle minecraft:glow ~-2.6 ~1.8 ~4.5 0 0 0 0.05 2 force
+particle minecraft:glow ~-4.3 ~1.8 ~2.93 0 0 0 0.05 2 force
+particle minecraft:glow ~-5.14 ~1.8 ~0.77 0 0 0 0.05 2 force
+particle minecraft:glow ~-4.97 ~1.8 ~-1.54 0 0 0 0.05 2 force
+particle minecraft:glow ~-3.81 ~1.8 ~-3.54 0 0 0 0.05 2 force
+particle minecraft:glow ~-1.9 ~1.8 ~-4.84 0 0 0 0.05 2 force
+particle minecraft:glow ~0.39 ~1.8 ~-5.19 0 0 0 0.05 2 force
+particle minecraft:glow ~2.6 ~1.8 ~-4.5 0 0 0 0.05 2 force
+particle minecraft:glow ~4.3 ~1.8 ~-2.93 0 0 0 0.05 2 force
+particle minecraft:glow ~5.14 ~1.8 ~-0.77 0 0 0 0.05 2 force

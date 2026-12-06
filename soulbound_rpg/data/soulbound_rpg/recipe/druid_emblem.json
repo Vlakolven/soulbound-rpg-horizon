@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:oak_sapling"
+  ],
+  "result": {
+    "id": "soulbound_rpg:druid_emblem",
+    "count": 1
+  }
+}

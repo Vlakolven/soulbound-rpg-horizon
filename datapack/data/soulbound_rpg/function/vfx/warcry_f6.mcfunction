@@ -1,0 +1,17 @@
+particle minecraft:crit ~4.41 ~0.7 ~0.89 0 0 0 0.08 2 force
+particle minecraft:crit ~3.73 ~0.7 ~2.51 0 0 0 0.08 2 force
+particle minecraft:crit ~2.49 ~0.7 ~3.75 0 0 0 0.08 2 force
+particle minecraft:crit ~0.86 ~0.7 ~4.42 0 0 0 0.08 2 force
+particle minecraft:crit ~-0.89 ~0.7 ~4.41 0 0 0 0.08 2 force
+particle minecraft:crit ~-2.51 ~0.7 ~3.73 0 0 0 0.08 2 force
+particle minecraft:crit ~-3.75 ~0.7 ~2.49 0 0 0 0.08 2 force
+particle minecraft:crit ~-4.42 ~0.7 ~0.86 0 0 0 0.08 2 force
+particle minecraft:crit ~-4.41 ~0.7 ~-0.89 0 0 0 0.08 2 force
+particle minecraft:crit ~-3.73 ~0.7 ~-2.51 0 0 0 0.08 2 force
+particle minecraft:crit ~-2.49 ~0.7 ~-3.75 0 0 0 0.08 2 force
+particle minecraft:crit ~-0.86 ~0.7 ~-4.42 0 0 0 0.08 2 force
+particle minecraft:crit ~0.89 ~0.7 ~-4.41 0 0 0 0.08 2 force
+particle minecraft:crit ~2.51 ~0.7 ~-3.73 0 0 0 0.08 2 force
+particle minecraft:crit ~3.75 ~0.7 ~-2.49 0 0 0 0.08 2 force
+particle minecraft:crit ~4.42 ~0.7 ~-0.86 0 0 0 0.08 2 force
+particle minecraft:angry_villager ~ ~1.4 ~ 1.5 0.5 1.5 0.1 12 force

@@ -1,7 +1,7 @@
 id = "soulbound_rpg"
 name = "Soulbound RPG"
-version = "1.0.0"
-description = "Full Duo + RPG mod for Horizon: 8 classes, skill tree, 14 spells, soul rings, shared pouch, duo combos, cozy foods and plushies."
+version = "2.0.0"
+description = "Full Duo + RPG mod for Horizon: 10 classes, 30-node skill tree, 4 RPG stats, 24 animated spells with multi-tick VFX, bond levels, soul rings, shared pouch, duo combos, cozy foods and plushies."
 authors = ["Manu & Partner"]
 license = "MIT"
 api = "0.2"

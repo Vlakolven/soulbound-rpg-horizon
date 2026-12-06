@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " LM",
+    " SL",
+    "S  "
+  ],
+  "key": {
+    "L": "minecraft:oak_leaves",
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "soulbound_rpg:druid_staff",
+    "count": 1
+  }
+}

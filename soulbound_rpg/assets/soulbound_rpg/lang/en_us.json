@@ -25,10 +25,19 @@
   "item.soulbound_rpg.paladin_emblem": "Paladin Class Emblem",
   "item.soulbound_rpg.necro_emblem": "Necromancer Class Emblem",
   "item.soulbound_rpg.bard_emblem": "Bard Class Emblem",
+  "item.soulbound_rpg.druid_emblem": "Druid Class Emblem",
+  "item.soulbound_rpg.chrono_emblem": "Chronomancer Class Emblem",
+  "item.soulbound_rpg.chrono_hourglass": "Chrono Hourglass",
+  "item.soulbound_rpg.druid_staff": "Grove Sanctuary Staff",
+  "item.soulbound_rpg.gravity_orb": "Void Gravity Orb",
+  "item.soulbound_rpg.storm_tome": "Tome of Tempests",
+  "item.soulbound_rpg.respec_scroll": "Scroll of Rebirth (Respec)",
   "block.soulbound_rpg.altar_rpg": "Soulbound Class Altar",
   "block.soulbound_rpg.mana_crystal_block": "Block of Mana Crystal",
   "block.soulbound_rpg.cat_plushie": "Kitty Plushie",
   "block.soulbound_rpg.bear_plushie": "Teddy Bear Plushie",
   "block.soulbound_rpg.couple_frame": "Couple Heart Frame",
-  "block.soulbound_rpg.love_mailbox": "Love Letter Mailbox"
+  "block.soulbound_rpg.love_mailbox": "Love Letter Mailbox",
+  "block.soulbound_rpg.enchanted_campfire": "Soulbound Arcane Hearth",
+  "block.soulbound_rpg.star_lantern": "Celestial Star Lantern"
 }

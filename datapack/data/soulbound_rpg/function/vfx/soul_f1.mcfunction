@@ -1,0 +1,16 @@
+particle minecraft:soul_fire_flame ~6.2 ~0.4 ~0.0 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~5.73 ~0.4 ~2.37 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~4.38 ~0.4 ~4.38 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~2.37 ~0.4 ~5.73 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~0.0 ~0.4 ~6.2 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-2.37 ~0.4 ~5.73 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-4.38 ~0.4 ~4.38 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-5.73 ~0.4 ~2.37 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-6.2 ~0.4 ~0.0 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-5.73 ~0.4 ~-2.37 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-4.38 ~0.4 ~-4.38 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-2.37 ~0.4 ~-5.73 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~-0.0 ~0.4 ~-6.2 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~2.37 ~0.4 ~-5.73 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~4.38 ~0.4 ~-4.38 0 0 0 0.02 2 force
+particle minecraft:soul_fire_flame ~5.73 ~0.4 ~-2.37 0 0 0 0.02 2 force

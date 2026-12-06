@@ -462,6 +462,102 @@ SPRITE_BLOCK_CRYSTAL = [
 ]
 
 
+SPRITE_HOURGLASS = [
+    "................",
+    "...gggggggggg...",
+    "...gGGGGGGGGg...",
+    "....gCaaaaCg....",
+    "....gCaAAaCg....",
+    ".....gCaaCg.....",
+    "......gCCg......",
+    ".......gg.......",
+    "......gCCg......",
+    ".....gCaaCg.....",
+    "....gCaAAaCg....",
+    "....gCAAAAcg....",
+    "...gGGGGGGGGg...",
+    "...gggggggggg...",
+    "................",
+    "................",
+]
+
+SPRITE_ORB = [
+    "................",
+    ".....aaaaaa.....",
+    "...aaAAAAAAaa...",
+    "..aAAAWWWAAAAa..",
+    ".aAAAWWWWAAAAAa.",
+    ".aAAAWWAAAAAAAa.",
+    ".aAAAAAAAAAAAAa.",
+    ".aAAAAaaaaAAAAa.",
+    ".aAAAaAAAAaAAAa.",
+    ".aAAAAaaaaAAAAa.",
+    ".aAAAAAAAAAAAAa.",
+    "..aAAAAAAAAAAa..",
+    "...aaAAAAAAaa...",
+    ".....aaaaaa.....",
+    "................",
+    "................",
+]
+
+SPRITE_SCROLL = [
+    "................",
+    "....gggggggg....",
+    "...gGGppppGGg...",
+    "....gpPPPPpg....",
+    "....gpPaaPpg....",
+    "....gpPPPPpg....",
+    "....gpPaaPpg....",
+    "....gpPPPPpg....",
+    "....gpPaaPpg....",
+    "....gpPPPPpg....",
+    "...gGGppppGGg...",
+    "....gggggggg....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+SPRITE_BLOCK_LANTERN = [
+    "gggggggggggggggg",
+    "gGGGGGGGGGGGGGGg",
+    "gGaaaaaaaaaaaaGg",
+    "gGaAAAAAAAAAAaGg",
+    "gGaAAWWWWWWAAaGg",
+    "gGaAWWWWWWWWAaGg",
+    "gGaAWWGGGGWWAaGg",
+    "gGaAWWGGGGWWAaGg",
+    "gGaAWWWWWWWWAaGg",
+    "gGaAAWWWWWWAAaGg",
+    "gGaAAAAAAAAAAaGg",
+    "gGaaaaaaaaaaaaGg",
+    "gGddddddddddddGg",
+    "gGdDDDDDDDDDDdGg",
+    "gGGGGGGGGGGGGGGg",
+    "gggggggggggggggg",
+]
+
+SPRITE_BLOCK_CAMPFIRE = [
+    "wwwwwwwwwwwwwwww",
+    "wWWffffWWffffWWw",
+    "wWffFFffffFFffWw",
+    "wWfFFWWffWWFFfWw",
+    "wWffFFFFFFFFffWw",
+    "wWWffFFFFFFffWWw",
+    "wWWWffffffffWWWw",
+    "wWWWWWWWWWWWWWWw",
+    "wWddddddddddddWw",
+    "wWdDDddddddDDdWw",
+    "wWddddddddddddWw",
+    "wWggggggggggggWw",
+    "wWgGGGGGGGGGGgWw",
+    "wWddddddddddddWw",
+    "wWWWWWWWWWWWWWWw",
+    "wwwwwwwwwwwwwwww",
+]
+
+
 def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
     h = h.lstrip("#")
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
@@ -906,6 +1002,122 @@ ITEMS: list[dict] = [
             "result": {"id": f"{MOD_ID}:bard_emblem", "count": 1},
         },
     },
+    {
+        "id": "druid_emblem",
+        "en": "Druid Class Emblem",
+        "es": "Emblema de Druida",
+        "template": "minecraft:iron_ingot",
+        "max_stack_size": 1,
+        "rarity": "rare",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_EMBLEM,
+        "palette": pal(a="#1c7a36", A="#5ef278"),
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [f"{MOD_ID}:mana_crystal", "minecraft:oak_sapling"],
+            "result": {"id": f"{MOD_ID}:druid_emblem", "count": 1},
+        },
+    },
+    {
+        "id": "chrono_emblem",
+        "en": "Chronomancer Class Emblem",
+        "es": "Emblema de Cronomante",
+        "template": "minecraft:iron_ingot",
+        "max_stack_size": 1,
+        "rarity": "epic",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_EMBLEM,
+        "palette": pal(a="#3b4ec4", A="#8ef5ff"),
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [f"{MOD_ID}:mana_crystal", "minecraft:clock"],
+            "result": {"id": f"{MOD_ID}:chrono_emblem", "count": 1},
+        },
+    },
+    # Advanced Arcane Items (v2.0)
+    {
+        "id": "chrono_hourglass",
+        "en": "Chrono Hourglass",
+        "es": "Reloj de Arena Cronomante",
+        "template": "minecraft:clock",
+        "max_stack_size": 1,
+        "rarity": "epic",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_HOURGLASS,
+        "palette": pal(a="#2570d9", A="#73f6ff"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["GGG", " M ", "GGG"],
+            "key": {"G": "minecraft:gold_ingot", "M": f"{MOD_ID}:mana_crystal"},
+            "result": {"id": f"{MOD_ID}:chrono_hourglass", "count": 1},
+        },
+    },
+    {
+        "id": "druid_staff",
+        "en": "Grove Sanctuary Staff",
+        "es": "Bastón del Bosque",
+        "template": "minecraft:blaze_rod",
+        "max_stack_size": 1,
+        "rarity": "rare",
+        "parent": "minecraft:item/handheld",
+        "sprite": SPRITE_STAFF,
+        "palette": pal(a="#258a3b", A="#7eff91"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" LM", " SL", "S  "],
+            "key": {"L": "minecraft:oak_leaves", "M": f"{MOD_ID}:mana_crystal", "S": "minecraft:stick"},
+            "result": {"id": f"{MOD_ID}:druid_staff", "count": 1},
+        },
+    },
+    {
+        "id": "gravity_orb",
+        "en": "Void Gravity Orb",
+        "es": "Orbe Gravitacional",
+        "template": "minecraft:ender_pearl",
+        "max_stack_size": 1,
+        "rarity": "epic",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_ORB,
+        "palette": pal(a="#4d1996", A="#c27aff"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" M ", "MEM", " M "],
+            "key": {"M": f"{MOD_ID}:mana_crystal", "E": "minecraft:ender_pearl"},
+            "result": {"id": f"{MOD_ID}:gravity_orb", "count": 1},
+        },
+    },
+    {
+        "id": "storm_tome",
+        "en": "Tome of Tempests",
+        "es": "Tomo de Tormentas",
+        "template": "minecraft:book",
+        "max_stack_size": 1,
+        "rarity": "epic",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_BOOK,
+        "palette": pal(b="#16356b", B="#2b6cc4", h="#d9a100", H="#fff15c"),
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": ["minecraft:book", f"{MOD_ID}:mana_crystal", "minecraft:copper_ingot"],
+            "result": {"id": f"{MOD_ID}:storm_tome", "count": 1},
+        },
+    },
+    {
+        "id": "respec_scroll",
+        "en": "Scroll of Rebirth (Respec)",
+        "es": "Pergamino de Reinicio RPG",
+        "template": "minecraft:paper",
+        "max_stack_size": 16,
+        "rarity": "rare",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_SCROLL,
+        "palette": pal(a="#1c8c6e", A="#59f2c9"),
+        "recipe": {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": ["minecraft:paper", f"{MOD_ID}:mana_crystal", "minecraft:gold_nugget"],
+            "result": {"id": f"{MOD_ID}:respec_scroll", "count": 1},
+        },
+    },
 ]
 
 # --- Block definitions (ONLY allowed Horizon 0.2 keys) ---
@@ -1053,6 +1265,52 @@ BLOCKS: list[dict] = [
             "result": {"id": f"{MOD_ID}:love_mailbox", "count": 1},
         },
     },
+    {
+        "id": "enchanted_campfire",
+        "en": "Soulbound Arcane Hearth",
+        "es": "Fogata Mágica de Pareja",
+        "template": "minecraft:glowstone",
+        "properties": {
+            "hardness": 2.0,
+            "explosion_resistance": 4.0,
+            "light": 15,
+            "requires_tool": False,
+            "sounds": "minecraft:oak_planks",
+            "map_color": 15,
+        },
+        "mineable": "axe",
+        "sprite": SPRITE_BLOCK_CAMPFIRE,
+        "palette": pal(w="#4d2c19", W="#784628", f="#c73400", F="#ffaa2b", d="#2e2936", D="#524a61"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" M ", "SFS", "PPP"],
+            "key": {"M": f"{MOD_ID}:mana_crystal", "S": "minecraft:stick", "F": "minecraft:coal", "P": "minecraft:oak_planks"},
+            "result": {"id": f"{MOD_ID}:enchanted_campfire", "count": 1},
+        },
+    },
+    {
+        "id": "star_lantern",
+        "en": "Celestial Star Lantern",
+        "es": "Farol Estelar Mágico",
+        "template": "minecraft:sea_lantern",
+        "properties": {
+            "hardness": 1.5,
+            "explosion_resistance": 3.0,
+            "light": 15,
+            "requires_tool": False,
+            "sounds": "minecraft:amethyst_block",
+            "map_color": 30,
+        },
+        "mineable": "pickaxe",
+        "sprite": SPRITE_BLOCK_LANTERN,
+        "palette": pal(a="#1c56b0", A="#69d2ff", d="#292440", D="#4c4373"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" G ", "GMG", " G "],
+            "key": {"G": "minecraft:gold_nugget", "M": f"{MOD_ID}:mana_crystal"},
+            "result": {"id": f"{MOD_ID}:star_lantern", "count": 2},
+        },
+    },
 ]
 
 
@@ -1063,8 +1321,8 @@ def main() -> None:
     (MOD_DIR / "horizon-mod.toml").write_text(
         f'''id = "{MOD_ID}"
 name = "Soulbound RPG"
-version = "1.0.0"
-description = "Full Duo + RPG mod for Horizon: 8 classes, skill tree, 14 spells, soul rings, shared pouch, duo combos, cozy foods and plushies."
+version = "2.0.0"
+description = "Full Duo + RPG mod for Horizon: 10 classes, 30-node skill tree, 4 RPG stats, 24 animated spells with multi-tick VFX, bond levels, soul rings, shared pouch, duo combos, cozy foods and plushies."
 authors = ["Manu & Partner"]
 license = "MIT"
 api = "0.2"

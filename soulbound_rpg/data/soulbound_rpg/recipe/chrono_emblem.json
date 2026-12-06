@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:clock"
+  ],
+  "result": {
+    "id": "soulbound_rpg:chrono_emblem",
+    "count": 1
+  }
+}

@@ -1,58 +1,33 @@
-# Soulbound RPG — Mod Duo & RPG para Minecraft Horizon (Rust)
+# Soulbound RPG v2.0 — Mod Duo & RPG para Minecraft Horizon (Rust)
 
-Mod completo para jugar en pareja en **Minecraft Horizon** (versión Rust 26.3), sin necesidad de instalar Rust localmente:
-- **`soulbound_rpg.hmod`** (Content Mod oficial API 0.2): 25 ítems custom, 6 bloques decorativos/RPG, texturas pixel-art 16×16, recetas y traducciones en Español e Inglés.
-- **`soulbound_rpg_datapack.zip`** (Datapack 26.3): toda la lógica RPG, clases, árbol de habilidades, hechizos y modo pareja.
+Mod completo de fantasía RPG y modo pareja para **Minecraft Horizon** (versión Rust 26.3), empaquetado sin necesidad de instalar Rust:
+- **`soulbound_rpg.hmod`** (Content Mod API 0.2): **32 ítems custom**, **8 bloques mágicos/cozy**, texturas pixel-art 16×16, recetas 26.3 y traducciones ES/EN.
+- **`soulbound_rpg_datapack.zip`** (Datapack 26.3): motor de VFX animados multi-tick, **10 clases**, **4 atributos RPG**, **árbol de 30 habilidades**, **24 hechizos**, **3 ranuras rápidas** y **Nivel de Vínculo de pareja (1–10)**.
 
-## Qué incluye
+## Qué incluye v2.0
 
-### Sistema RPG completo
-- **XP, Niveles, Puntos de Habilidad (SP), Maná y HUD** en la barra inferior (`Nivel | XP | Maná | SP | ♥ Juntos`).
-- **8 Clases jugables** (cada una con estadísticas, pasiva, equipamiento y hechizo insignia):
-  1. **Guerrero** — Tanque cuerpo a cuerpo (+6 HP, Resistencia, *Grito de Guerra*)
-  2. **Mago** — Arcano (+60 Maná máximo, regen rápida, *Bola de Fuego*)
-  3. **Sanador** — Soporte vital (+20 Maná, *Luz Curativa* para ambos)
-  4. **Arquero** — Movilidad y marca lunar (Velocidad, *Lluvia de Flechas*)
-  5. **Asesino** — Sigilo y ráfaga (Velocidad II agachado, *Paso Sombrío*)
-  6. **Paladín** — Protector sagrado (+4 HP, Armadura extra, *Égida Sagrada*)
-  7. **Nigromante** — Magia oscura y robo de vida (*Cosecha de Almas*)
-  8. **Bardo** — Aura de pareja ampliada a 35 bloques (*Melodía Estelar*)
-- **Árbol de Habilidades (5 ramas, 20 nodos):** Combate, Magia, Exploración, Vínculo de Pareja y Hechizos Épicos.
-- **14 Hechizos activos:** *Impulso Arcano, Destello Solar, Grito de Guerra, Bola de Fuego, Luz Curativa, Lluvia de Flechas, Paso Sombrío, Égida Sagrada, Cosecha de Almas, Melodía Estelar, Tormenta de Rayos, Nova de Hielo, Salto Meteórico* y la definitiva de pareja ***Fénix Dual***.
+### Sistema RPG profundo
+- **10 Clases jugables:** *Guerrero, Mago, Sanador, Arquero, Asesino, Paladín, Nigromante, Bardo, **Druida** y **Cronomante***.
+- **4 Atributos RPG distribuibles** (+2 puntos por nivel): **Fuerza** (`attack_damage`), **Inteligencia** (+12 Maná máximo), **Vitalidad** (+2 HP máximo) y **Agilidad** (+velocidad).
+- **Árbol de Habilidades de 30 nodos (6 ramas × 5 niveles):** Combate, Magia, Exploración, Vínculo de Pareja, Escuela Elemental y Escuela Arcana/Definitivas — más **Pergamino de Reinicio (Respec)** para probar cualquier build.
+- **24 Hechizos con VFX animados cuadro a cuadro** (organizados en 4 Escuelas + **3 Ranuras Rápidas** en tu Varita):
+  - **Proyectiles reales que vuelan:** *Bola de Fuego Arcana* (estela de llamas + explosión en 3 anillos), *Lanza de Hielo*, *Orbe Gravitacional* (abre un **Agujero Negro** que succiona enemigos), *Fisura de Magma* (erupciones sísmicas en línea) y *Lluvia de Flechas* (flechas físicas cayendo del cielo).
+  - **Anillos, hélices, cúpulas y definitivas:** *Nova de Hielo* (3 anillos + cristales 3D), *Salto Meteórico* (estela aérea + cráter al aterrizar), *Tormenta de Rayos* (nube tormentosa + rayos escalonados), *Rayo Encadenado*, *Santuario del Bosque* (círculo de cerezo curativo), *Burbuja Temporal* (congela enemigos y acelera a la pareja), *Torbellino de Espada* (360°), *Guardianes Espectrales* (2 lobos espectrales), *Lluvia Estelar* (6 estrellas fugaces), *Latido Compartido* y ***Fénix Dual*** (alas de fuego animadas alrededor de ambos).
 
 ### Modo Pareja & Cozy
-- **Anillo de Vínculo:** Shift con el anillo te teletransporta al lado de tu pareja con partículas de corazones.
-- **Aura de Pareja:** Al estar a ≤20 bloques (≤35 con Bardo), ambos ganan Regeneración (y Fuerza con el árbol).
-- **Sistema de Rescate ("Revive"):** Al caer a ≤2 corazones entras en estado *Derribado* (20s protegido) y tu pareja puede acercarse a ≤3.5 bloques para revivirte.
-- **Bolsa Compartida:** Pon un objeto en tu mano izquierda (`F`) + Shift con la Bolsa para guardarlo; tu pareja lo retira con Shift desde cualquier distancia.
-- **Combo Solar-Lunar:** El **Arco Lunar** marca enemigos y la **Espada Solar** detona un golpe combo mágico extra.
-- **Retos Diarios en Pareja:** 6 retos rotativos compartidos con recompensa de XP y Cristales de Maná.
-- **Comidas Favoritas Cozy:** *Café Especial, Pastel de Fresa, Ramen Caliente, Chocolate Caliente* y *Poción de Maná* con buffs RPG.
-- **Decoración & Cartas:** *Altar de Clases, Bloque de Cristal de Maná, Peluche de Gatito, Peluche de Osito, Cuadro de Pareja, Buzón de Cartas* y *Cartas de Amor*.
+- **Nivel de Vínculo (1→10):** Sube peleando juntos, completando retos, usando combos y enviando cartas; desbloquea auras más fuertes y corazones ambientales al estar cerca.
+- **Anillo de Vínculo:** Portal de espiral de corazones para teletransportarse al otro.
+- **Sistema de Rescate ("Revive"):** Al caer a ≤2 corazones quedas protegido 20s para que tu pareja te reviva.
+- **Bolsa Compartida:** Comparte objetos a cualquier distancia con la mano izquierda (`F`).
+- **Combo Solar-Lunar:** *Arco Lunar* marca enemigos y *Espada Solar* detona daño mágico doble.
+- **Fogata Mágica de Pareja** + **Farol Estelar** + **Peluches (Gatito y Osito)** + **Cuadro de Pareja** + **Buzón de Cartas** + **4 Comidas Cozy** (*Café Especial, Pastel de Fresa, Ramen Caliente, Chocolate Caliente*).
 
-## Cómo instalar en Horizon Launcher (para ti y tu novia)
+## Instalación en Horizon Launcher (ambas PCs)
+1. Descarga `soulbound_rpg.hmod` y `soulbound_rpg_datapack.zip` desde [Releases](https://github.com/Vlakolven/soulbound-rpg-horizon/releases).
+2. Copia `soulbound_rpg.hmod` en `%APPDATA%\horizon\horizon-mods\` y añade `mod.soulbound_rpg:true` en `%APPDATA%\horizon\horizon-mods.txt`.
+3. En la PC que aloja el mundo, copia `soulbound_rpg_datapack.zip` en `%APPDATA%\horizon\saves\<TuMundo>\datapacks\` y ejecuta `/reload`.
 
-1. Descarga `soulbound_rpg.hmod` y `soulbound_rpg_datapack.zip` (desde `dist/` o desde **GitHub Releases / Actions**).
-2. **Content Mod (ambas PCs):**
-   - Copia `soulbound_rpg.hmod` en la carpeta `horizon-mods/` de tu instancia de Horizon (en Windows: `%APPDATA%\horizon\horizon-mods\`).
-   - Abre `%APPDATA%\horizon\horizon-mods.txt` y agrega esta línea:
-     ```text
-     mod.soulbound_rpg:true
-     ```
-3. **Datapack (en el mundo donde juegan):**
-   - Copia `soulbound_rpg_datapack.zip` dentro de la carpeta `datapacks/` del mundo (en `%APPDATA%\horizon\saves\<TuMundo>\datapacks\`).
-   - Dentro del mundo, ejecuta `/reload` (o vuelve a abrir el mundo).
-
-## Controles rápidos dentro del juego
-- **Abrir Menú RPG completo:** escribe `/trigger sr_menu` o sostén el **Grimorio RPG** y pulsa **Shift** (funciona incluso sin OP).
-- **Lanzar hechizo equipado:** sostén la **Varita Arcana** y pulsa **Shift**.
-- **Teletransporte a tu pareja:** sostén el **Anillo de Vínculo** y pulsa **Shift**.
-- **Bolsa Compartida:** objeto en mano izquierda (`F`) + **Shift** sosteniendo la **Bolsa Compartida**.
-- **Altar de Clases:** agáchate encima del bloque **Altar de Clases Soulbound**.
-
-## Compilar localmente (solo Python 3, cero Rust)
-```bash
-python scripts/generate_assets.py
-python scripts/generate_datapack.py
-python scripts/build_and_verify.py
-```
+## Controles rápidos
+- `/trigger sr_menu` o **Shift con el Grimorio RPG** → Menú completo (funciona sin OP).
+- **Shift con la Varita Arcana** → Lanza el hechizo de tu ranura activa (#1, #2 o #3).
+- **Shift con Reliquias:** Bastón de Escarcha (*Nova*), Reloj Cronomante (*Burbuja Temporal*), Bastón del Bosque (*Santuario*), Orbe Gravitacional (*Agujero Negro*), Tomo de Tormentas (*Rayo Encadenado*), Pluma (*Fénix Dual*), Pergamino (*Respec*).
