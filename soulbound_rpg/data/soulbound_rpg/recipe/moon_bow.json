@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " MS",
+    "B S",
+    " MS"
+  ],
+  "key": {
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:string",
+    "B": "minecraft:bow"
+  },
+  "result": {
+    "id": "soulbound_rpg:moon_bow",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "description": "Soulbound RPG — 8 Clases, Árbol de Habilidades, 14 Hechizos y Modo Pareja para Horizon",
+    "pack_format": 97,
+    "min_format": [
+      88,
+      0
+    ],
+    "max_format": [
+      120,
+      0
+    ]
+  }
+}

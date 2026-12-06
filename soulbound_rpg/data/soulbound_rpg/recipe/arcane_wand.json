@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  M",
+    " S ",
+    "G  "
+  ],
+  "key": {
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:stick",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "soulbound_rpg:arcane_wand",
+    "count": 1
+  }
+}

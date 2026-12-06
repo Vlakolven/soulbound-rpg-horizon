@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W W",
+    "WPW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:orange_wool",
+    "P": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "soulbound_rpg:cat_plushie",
+    "count": 1
+  }
+}

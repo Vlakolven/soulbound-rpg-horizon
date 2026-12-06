@@ -1,0 +1,9 @@
+tellraw @s {"text": "══════ 📜 RETO DIARIO EN PAREJA ══════", "color": "gold", "bold": true}
+execute if score #quest sr_quest_id matches 1 run tellraw @s {"text": "Reto actual: Derroten 10 mobs entre los dos (Recompensa: +120 XP + 4 Cristales de Maná)", "color": "white"}
+execute if score #quest sr_quest_id matches 2 run tellraw @s {"text": "Reto actual: Minen 30 bloques de piedra/minerales (Recompensa: +120 XP + 4 Cristales de Maná)", "color": "white"}
+execute if score #quest sr_quest_id matches 3 run tellraw @s {"text": "Reto actual: Exploren 400 bloques de distancia (Recompensa: +120 XP + 4 Cristales de Maná)", "color": "white"}
+execute if score #quest sr_quest_id matches 4 run tellraw @s {"text": "Reto actual: Lancen 5 hechizos mágicos (Recompensa: +120 XP + 4 Cristales de Maná)", "color": "white"}
+execute if score #quest sr_quest_id matches 5 run tellraw @s {"text": "Reto actual: Usen el Anillo o envíen una Carta de Amor 2 veces (Recompensa: +120 XP + 4 Cristales)", "color": "white"}
+execute if score #quest sr_quest_id matches 6 run tellraw @s {"text": "Reto actual: Disfruten 2 Comidas Cozy o Pociones de Maná (Recompensa: +120 XP + 4 Cristales)", "color": "white"}
+tellraw @s [{"text": "Progreso compartido: ", "color": "gray"}, {"score": {"name": "#quest", "objective": "sr_quest_prog"}, "color": "green", "bold": true}, {"text": " / ", "color": "dark_gray"}, {"score": {"name": "#quest", "objective": "sr_quest_goal"}, "color": "gold", "bold": true}, {"text": "  ", "color": "gray"}, {"text": "[🔄 Cambiar Reto]", "color": "yellow", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 505"}, "hover_event": {"action": "show_text", "value": "Genera otro reto aleatorio"}}]
+tellraw @s [{"text": "« Volver al Menú", "color": "yellow", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Volver al Hub principal"}}]

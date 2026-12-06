@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "MBM",
+    "OOO"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "M": "soulbound_rpg:mana_crystal",
+    "B": "minecraft:book",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "soulbound_rpg:altar_rpg",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:iron_sword"
+  ],
+  "result": {
+    "id": "soulbound_rpg:warrior_emblem",
+    "count": 1
+  }
+}

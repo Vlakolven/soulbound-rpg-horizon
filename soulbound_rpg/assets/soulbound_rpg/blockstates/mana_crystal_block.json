@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soulbound_rpg:block/mana_crystal_block"
+    }
+  }
+}

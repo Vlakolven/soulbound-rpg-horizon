@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:shield"
+  ],
+  "result": {
+    "id": "soulbound_rpg:paladin_emblem",
+    "count": 1
+  }
+}

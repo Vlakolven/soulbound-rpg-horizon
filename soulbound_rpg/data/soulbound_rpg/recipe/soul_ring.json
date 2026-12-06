@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GIG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "soulbound_rpg:soul_ring",
+    "count": 2
+  }
+}

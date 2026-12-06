@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:oak_planks",
+  "properties": {
+    "hardness": 1.2,
+    "explosion_resistance": 2.0,
+    "light": 4,
+    "requires_tool": false,
+    "sounds": "minecraft:oak_planks",
+    "map_color": 13
+  },
+  "item": true
+}

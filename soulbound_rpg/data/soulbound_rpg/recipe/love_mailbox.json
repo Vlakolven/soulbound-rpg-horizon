@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "ILI",
+    " P "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "L": "soulbound_rpg:love_letter",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "soulbound_rpg:love_mailbox",
+    "count": 1
+  }
+}

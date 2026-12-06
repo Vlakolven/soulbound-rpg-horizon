@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IM",
+    " SI",
+    "S  "
+  ],
+  "key": {
+    "I": "minecraft:packed_ice",
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "soulbound_rpg:frost_staff",
+    "count": 1
+  }
+}

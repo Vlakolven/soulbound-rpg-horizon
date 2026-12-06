@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "soulbound_rpg:necro_emblem",
+    "count": 1
+  }
+}

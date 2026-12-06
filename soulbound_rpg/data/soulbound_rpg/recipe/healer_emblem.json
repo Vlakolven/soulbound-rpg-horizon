@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:golden_apple"
+  ],
+  "result": {
+    "id": "soulbound_rpg:healer_emblem",
+    "count": 1
+  }
+}

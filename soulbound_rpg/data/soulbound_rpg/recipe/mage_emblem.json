@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:book"
+  ],
+  "result": {
+    "id": "soulbound_rpg:mage_emblem",
+    "count": 1
+  }
+}

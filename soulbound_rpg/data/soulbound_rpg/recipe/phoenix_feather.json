@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BFB",
+    " G "
+  ],
+  "key": {
+    "B": "minecraft:blaze_powder",
+    "F": "minecraft:feather",
+    "G": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "soulbound_rpg:phoenix_feather",
+    "count": 1
+  }
+}

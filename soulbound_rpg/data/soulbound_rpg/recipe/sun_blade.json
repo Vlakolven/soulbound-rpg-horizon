@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " M ",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "M": "soulbound_rpg:mana_crystal",
+    "S": "minecraft:iron_sword"
+  },
+  "result": {
+    "id": "soulbound_rpg:sun_blade",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PRP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "R": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "soulbound_rpg:couple_frame",
+    "count": 1
+  }
+}

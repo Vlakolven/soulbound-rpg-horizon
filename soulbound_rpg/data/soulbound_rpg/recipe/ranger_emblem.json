@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:bow"
+  ],
+  "result": {
+    "id": "soulbound_rpg:ranger_emblem",
+    "count": 1
+  }
+}

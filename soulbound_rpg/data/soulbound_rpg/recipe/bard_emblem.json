@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "soulbound_rpg:mana_crystal",
+    "minecraft:note_block"
+  ],
+  "result": {
+    "id": "soulbound_rpg:bard_emblem",
+    "count": 1
+  }
+}

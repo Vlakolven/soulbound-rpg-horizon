@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "soulbound_rpg:mana_crystal",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "soulbound_rpg:mana_potion",
+    "count": 2
+  }
+}

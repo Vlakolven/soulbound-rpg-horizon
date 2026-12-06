@@ -1,0 +1,42 @@
+name: Build Soulbound RPG (.hmod + Datapack)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Generate assets, datapack and validate
+        run: |
+          python scripts/generate_assets.py
+          python scripts/generate_datapack.py
+          python scripts/build_and_verify.py
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: soulbound-rpg-horizon
+          path: |
+            dist/soulbound_rpg.hmod
+            dist/soulbound_rpg_datapack.zip
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/soulbound_rpg.hmod
+            dist/soulbound_rpg_datapack.zip
