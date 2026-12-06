@@ -122,9 +122,11 @@ def verify_datapack(items: set[str], blocks: set[str]) -> None:
         for m in re.findall(rf"(?:give @\S+|if block \S+ \S+ \S+) {MOD_ID}:([a-z0-9_]+)", txt):
             assert m in valid_ids, f"{f.name} references unknown item/block {MOD_ID}:{m}"
 
-    # Check predicates reference real items
+    # Check predicates reference real items and use 26.3 "type" key (not legacy "condition")
     for pf in pred_root.rglob("*.json"):
         txt = pf.read_text(encoding="utf-8")
+        pdata = json.loads(txt)
+        assert "type" in pdata and "condition" not in pdata, f"Predicate {pf.name} must use 26.3 'type' key"
         for m in re.findall(rf"{MOD_ID}:([a-z0-9_]+)", txt):
             assert m in valid_ids, f"Predicate {pf.name} references unknown {MOD_ID}:{m}"
 

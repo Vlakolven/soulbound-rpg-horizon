@@ -227,10 +227,10 @@ SPELLS = [
 
 
 def build_predicates() -> None:
-    w_json(PRED / "is_sneaking.json", {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_sneaking": True}}})
+    w_json(PRED / "is_sneaking.json", {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_sneaking": True}}})
     w_json(
         PRED / "is_falling.json",
-        {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"movement": {"y": {"max": -0.35}}, "flags": {"is_sneaking": True}}},
+        {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"movement": {"y": {"max": -0.35}}, "flags": {"is_sneaking": True}}},
     )
     held_items = [
         "rpg_grimoire",
@@ -259,11 +259,11 @@ def build_predicates() -> None:
     for item in held_items:
         w_json(
             PRED / f"hold_{item}.json",
-            {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {"mainhand": {"items": f"{NS}:{item}"}}}},
+            {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {"mainhand": {"items": f"{NS}:{item}"}}}},
         )
     w_json(
         PRED / "hold_pickaxe.json",
-        {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {"mainhand": {"items": "#minecraft:pickaxes"}}}},
+        {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {"mainhand": {"items": "#minecraft:pickaxes"}}}},
     )
 
 
