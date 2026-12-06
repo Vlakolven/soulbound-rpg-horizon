@@ -1,3 +1,4 @@
+function soulbound_rpg:rpg/give_guide_book
 give @s soulbound_rpg:rpg_grimoire[minecraft:custom_name={text:"✦ Menú RPG (Clic Derecho) ✦",color:"light_purple",bold:true}] 1
 give @s soulbound_rpg:arcane_wand[minecraft:custom_name={text:"🪄 Varita Arcana (Clic Derecho = Hechizo)",color:"aqua",bold:true}] 1
 give @s soulbound_rpg:soul_ring[minecraft:custom_name={text:"💍 Anillo de Vínculo (Mano Izq = Aura | Clic Der = TP)",color:"light_purple",bold:true}] 1

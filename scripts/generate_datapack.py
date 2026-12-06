@@ -472,6 +472,107 @@ def build_load_and_tags() -> None:
     w_text(FN / "rpg/respec_item.mcfunction", f"function {NS}:rpg/respec\nclear @s {NS}:respec_scroll 1")
 
 
+def build_guide_book() -> None:
+    """Clean, airy 8-page illustrated Spanish Guide Book explaining every system visually."""
+    pages: list[list[dict]] = [
+        # Page 1: Welcome & 3 Steps
+        [
+            bk_txt("✦ GUÍA SOULBOUND ✦\n", "dark_purple", bold=True),
+            bk_txt("━━━━━━━━━━━━━━\n", "gold", bold=True),
+            bk_txt("¡Bienvenidos a su\naventura RPG en pareja!\n\n", "black"),
+            bk_txt("3 PASOS PARA EMPEZAR:\n", "dark_blue", bold=True),
+            bk_txt("1. ", "gold", bold=True),
+            bk_txt("Crea tu Cabaña\n   Inicial (pág. 8).\n", "black"),
+            bk_txt("2. ", "gold", bold=True),
+            bk_txt("Abre los 3 Barriles\n   del Altar.\n", "black"),
+            bk_txt("3. ", "gold", bold=True),
+            bk_txt("Usa Clic Derecho en\n   varitas y reliquias.\n", "black"),
+        ],
+        # Page 2: The 3 Visual Barrels
+        [
+            bk_txt("🏠 LOS 3 BARRILES\n", "dark_green", bold=True),
+            bk_txt("En el Altar de tu cabaña:\n\n", "dark_gray"),
+            bk_txt("⚔ 1. ROSTER CLASES\n", "dark_red", bold=True),
+            bk_txt("Toca cualquiera de los\n10 Emblemas para elegir\ntu clase y equipo.\n\n", "black"),
+            bk_txt("✨ 2. ARMERÍA MÁGICA\n", "dark_aqua", bold=True),
+            bk_txt("Toma varitas, bastones\ny orbes listos para usar.\n\n", "black"),
+            bk_txt("🌳 3. MEJORAS Y ÁRBOL\n", "dark_green", bold=True),
+            bk_txt("1 clic sube Stats o la\nsiguiente mejora de rama.", "black"),
+        ],
+        # Page 3: Casting Spells
+        [
+            bk_txt("✨ LANZAR HECHIZOS\n", "dark_aqua", bold=True),
+            bk_txt("Haz CLIC DERECHO\n(o pulsa Shift) con:\n\n", "dark_gray"),
+            bk_txt("• Varita Arcana:\n", "dark_purple", bold=True),
+            bk_txt("  Tu hechizo equipado.\n", "black"),
+            bk_txt("• Bastón Escarcha:\n", "dark_aqua", bold=True),
+            bk_txt("  Nova de Hielo 3D.\n", "black"),
+            bk_txt("• Reloj Cronomante:\n", "dark_blue", bold=True),
+            bk_txt("  Congela el tiempo.\n", "black"),
+            bk_txt("• Orbe / Tomo / Pluma:\n", "gold", bold=True),
+            bk_txt("  Agujero Negro, Rayo\n  Encadenado y Fénix.\n", "black"),
+        ],
+        # Page 4: Druid Beast Tamer
+        [
+            bk_txt("🌿 DRUIDA DOMADOR\n", "dark_green", bold=True),
+            bk_txt("Usa el Orbe de Bestias\ncon Clic Derecho:\n\n", "dark_gray"),
+            bk_txt("1. CAPTURAR (≤9m):\n", "dark_green", bold=True),
+            bk_txt("Domestica lobos, zorros,\nosos, pandas, gatos,\nvacas, cabras o gólems\n(hasta 4 a la vez).\n\n", "black"),
+            bk_txt("2. COMBATE AUTO:\n", "dark_red", bold=True),
+            bk_txt("Te siguen y embisten a\nlos enemigos solos.\nClic Der = ¡A la carga!", "black"),
+        ],
+        # Page 5: Equipables in Offhand
+        [
+            bk_txt("💍 EQUIPAR OBJETOS\n", "dark_purple", bold=True),
+            bk_txt("Ponlos en tu MANO IZQ.\n(tecla F) para pasivos:\n\n", "dark_gray"),
+            bk_txt("• Anillo Vínculo:\n", "dark_purple", bold=True),
+            bk_txt("  Regen + corazones.\n", "black"),
+            bk_txt("• Amuleto Sanador:\n", "dark_green", bold=True),
+            bk_txt("  Regeneración II.\n", "black"),
+            bk_txt("• Pluma del Fénix:\n", "gold", bold=True),
+            bk_txt("  Antifuego + Caída Lenta.\n", "black"),
+            bk_txt("• Reloj / Orbe Bestias:\n", "dark_blue", bold=True),
+            bk_txt("  Prisa+Vel / +Daño manada", "black"),
+        ],
+        # Page 6: Couple Co-op Mode
+        [
+            bk_txt("♥ MODO PAREJA ♥\n", "dark_purple", bold=True),
+            bk_txt("━━━━━━━━━━━━━━\n", "gray"),
+            bk_txt("• Anillo (Clic Der):\n", "dark_purple", bold=True),
+            bk_txt("  Portal TP a tu pareja.\n\n", "black"),
+            bk_txt("• Aura de Cercanía:\n", "dark_green", bold=True),
+            bk_txt("  Al estar a ≤20 bloques\n  ganan Regen y Fuerza.\n\n", "black"),
+            bk_txt("• Rescate (Revive):\n", "dark_red", bold=True),
+            bk_txt("  Si caes a ≤2❤, tienes\n  20s para que tu pareja\n  se acerque y te reviva!", "black"),
+        ],
+        # Page 7: Pouch, Combos & Cozy
+        [
+            bk_txt("🎒 BOLSA & COZY\n", "gold", bold=True),
+            bk_txt("• Bolsa Compartida:\n", "gold", bold=True),
+            bk_txt("  Ítem en mano izq (F)\n  + Clic Der lo guarda.\n  Tu pareja lo saca lejos!\n\n", "black"),
+            bk_txt("• Combo Solar-Lunar:\n", "dark_red", bold=True),
+            bk_txt("  Arco Lunar marca →\n  Espada Solar detona!\n\n", "black"),
+            bk_txt("• Comidas & Fogata:\n", "dark_green", bold=True),
+            bk_txt("  Café, Pastel y Fogata\n  dan buffs y Maná.", "black"),
+        ],
+        # Page 8: Missions & Build Cottage
+        [
+            bk_txt("📜 MISIONES & HUD\n", "gold", bold=True),
+            bk_txt("• Arriba en pantalla:\n", "dark_aqua", bold=True),
+            bk_txt("  Tu Maná azul y la\n  Misión actual en vivo.\n\n", "black"),
+            bk_txt("• Lado derecho:\n", "dark_purple", bold=True),
+            bk_txt("  Progreso, Meta y tu\n  Nivel de Vínculo (1–10).\n\n", "black"),
+            bk_txt("¿Listo para tu refugio?\n", "dark_gray"),
+            bk_cmd("[🏠 CREAR CABAÑA AQUÍ]", "dark_green", 506),
+        ],
+    ]
+    book_snbt = to_snbt({"title": "Guía Soulbound", "author": "Soulbound RPG", "pages": pages})
+    w_text(
+        FN / "rpg/give_guide_book.mcfunction",
+        f'give @s minecraft:written_book[minecraft:written_book_content={book_snbt},minecraft:custom_name={to_snbt({"text":"📖 Guía Soulbound (Leer con Clic Derecho)","color":"gold","bold":True})}] 1',
+    )
+
+
 def build_druid_beasts() -> None:
     """Druid Beast Tamer: capture any Minecraft animal to follow you and fight enemies!"""
     # Tag the nearest uncaptured wild animal within 9 blocks as a Druid Beast
@@ -774,6 +875,7 @@ def build_cottage_and_roster() -> None:
         f"item replace block ~-4 ~0 ~8 container.5 with {NS}:mana_crystal 16",
         f"item replace block ~-4 ~0 ~8 container.6 with {NS}:respec_scroll 2",
         f"item replace block ~-4 ~0 ~8 container.7 with {NS}:love_letter 8",
+        "item replace block ~-4 ~0 ~8 container.8 with minecraft:book[minecraft:custom_name={text:\"Usa /trigger sr_act set 17 para recibir otra Guía\",color:\"gold\"}] 1",
         "item replace block ~-4 ~0 ~8 container.9 with minecraft:iron_sword 2",
         "item replace block ~-4 ~0 ~8 container.10 with minecraft:iron_pickaxe 2",
         "item replace block ~-4 ~0 ~8 container.11 with minecraft:iron_axe 2",
@@ -837,6 +939,7 @@ def build_player_init() -> None:
     w_text(FN / "rpg/init_player.mcfunction", "\n".join(lines))
 
     kit = [
+        f"function {NS}:rpg/give_guide_book",
         f'give @s {NS}:rpg_grimoire[minecraft:custom_name={to_snbt({"text":"✦ Menú RPG (Clic Derecho) ✦","color":"light_purple","bold":True})}] 1',
         f'give @s {NS}:arcane_wand[minecraft:custom_name={to_snbt({"text":"🪄 Varita Arcana (Clic Derecho = Hechizo)","color":"aqua","bold":True})}] 1',
         f'give @s {NS}:soul_ring[minecraft:custom_name={to_snbt({"text":"💍 Anillo de Vínculo (Mano Izq = Aura | Clic Der = TP)","color":"light_purple","bold":True})}] 1',
@@ -896,7 +999,7 @@ def build_ui_menus() -> None:
                 tr_btn("[✨ Hechizos (24)] ", "aqua", 4, "Grimorio por escuelas mágicas + 3 ranuras rápidas"),
                 tr_btn("[♥ Pareja] ", "light_purple", 5, "Vínculo, TP, Bolsa, Cartas y Nivel de Afinidad"),
                 tr_btn("[📜 Reto] ", "yellow", 6, "Reto diario en pareja"),
-                tr_btn("[?]", "white", 7, "Guía y controles", bold=False),
+                tr_btn("[📖 Guía]", "white", 17, "Recibir el Pergamino/Guía ilustrada de 8 páginas", bold=False),
                 {"text": " "},
                 tr_btn("[HUD]", "gray", 8, "Mostrar u ocultar barra inferior", bold=False),
             ],
@@ -2398,6 +2501,7 @@ def build_rpg_loop_and_hud() -> None:
         f"execute if score @s sr_act matches 10 run function {NS}:ui/stats",
         f"execute if score @s sr_act matches 11 run function {NS}:spells/cycle_slot",
         f"execute if score @s sr_act matches 12 run function {NS}:rpg/respec",
+        f"execute if score @s sr_act matches 17 run function {NS}:rpg/give_guide_book",
         f"execute if score @s sr_act matches 21 run function {NS}:rpg/add_str",
         f"execute if score @s sr_act matches 22 run function {NS}:rpg/add_int",
         f"execute if score @s sr_act matches 23 run function {NS}:rpg/add_vit",
@@ -2646,6 +2750,7 @@ def main() -> None:
         shutil.rmtree(PRED)
     build_predicates()
     build_load_and_tags()
+    build_guide_book()
     build_druid_beasts()
     build_cottage_and_roster()
     build_player_init()

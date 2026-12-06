@@ -1338,7 +1338,7 @@ def main() -> None:
     (MOD_DIR / "horizon-mod.toml").write_text(
         f'''id = "{MOD_ID}"
 name = "Soulbound RPG"
-version = "2.2.0"
+version = "2.2.1"
 description = "Full Duo + RPG mod for Horizon: Right-Click Spells, 3 Visual Chest GUIs, Druid Beast Tamer (capture & command animals!), Starter Cottage, 10 classes, 30-node skill tree, 4 RPG stats, 24 animated spells, 33 items & 8 blocks."
 authors = ["Manu & Partner"]
 license = "MIT"

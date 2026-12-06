@@ -16,6 +16,7 @@ execute if score @s sr_act matches 9 run function soulbound_rpg:rpg/give_kit
 execute if score @s sr_act matches 10 run function soulbound_rpg:ui/stats
 execute if score @s sr_act matches 11 run function soulbound_rpg:spells/cycle_slot
 execute if score @s sr_act matches 12 run function soulbound_rpg:rpg/respec
+execute if score @s sr_act matches 17 run function soulbound_rpg:rpg/give_guide_book
 execute if score @s sr_act matches 21 run function soulbound_rpg:rpg/add_str
 execute if score @s sr_act matches 22 run function soulbound_rpg:rpg/add_int
 execute if score @s sr_act matches 23 run function soulbound_rpg:rpg/add_vit

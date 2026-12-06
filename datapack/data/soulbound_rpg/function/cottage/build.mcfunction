@@ -67,6 +67,7 @@ item replace block ~-4 ~0 ~8 container.4 with soulbound_rpg:mana_potion 8
 item replace block ~-4 ~0 ~8 container.5 with soulbound_rpg:mana_crystal 16
 item replace block ~-4 ~0 ~8 container.6 with soulbound_rpg:respec_scroll 2
 item replace block ~-4 ~0 ~8 container.7 with soulbound_rpg:love_letter 8
+item replace block ~-4 ~0 ~8 container.8 with minecraft:book[minecraft:custom_name={text:"Usa /trigger sr_act set 17 para recibir otra Guía",color:"gold"}] 1
 item replace block ~-4 ~0 ~8 container.9 with minecraft:iron_sword 2
 item replace block ~-4 ~0 ~8 container.10 with minecraft:iron_pickaxe 2
 item replace block ~-4 ~0 ~8 container.11 with minecraft:iron_axe 2
