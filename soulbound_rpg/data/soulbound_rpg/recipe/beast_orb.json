@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "LML",
+    " W "
+  ],
+  "key": {
+    "L": "minecraft:oak_leaves",
+    "M": "soulbound_rpg:mana_crystal",
+    "W": "minecraft:wheat"
+  },
+  "result": {
+    "id": "soulbound_rpg:beast_orb",
+    "count": 1
+  }
+}

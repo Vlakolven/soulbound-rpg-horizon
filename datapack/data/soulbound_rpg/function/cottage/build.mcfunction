@@ -41,15 +41,21 @@ setblock ~-4 ~1 ~10 soulbound_rpg:cat_plushie
 setblock ~-1 ~0 ~10 minecraft:oak_slab[type=top]
 setblock ~-1 ~1 ~10 soulbound_rpg:bear_plushie
 setblock ~0 ~2 ~11 soulbound_rpg:couple_frame
+setblock ~3 ~0 ~6 soulbound_rpg:mana_crystal_block
 setblock ~3 ~0 ~7 soulbound_rpg:altar_rpg
 setblock ~3 ~0 ~8 soulbound_rpg:mana_crystal_block
-setblock ~3 ~0 ~6 minecraft:bookshelf
-setblock ~3 ~1 ~6 minecraft:bookshelf
-setblock ~3 ~1 ~8 minecraft:bookshelf
+setblock ~3 ~1 ~6 minecraft:barrel[facing=west]{CustomName:{text:"✨ ARMERÍA DE RELIQUIAS (CLIC DER) ✨",color:"aqua",bold:true}}
 setblock ~3 ~1 ~7 minecraft:barrel[facing=west]{CustomName:{text:"⚔ ROSTER DE CLASES (SMASH) ⚔",color:"gold",bold:true}}
+setblock ~3 ~1 ~8 minecraft:barrel[facing=west]{CustomName:{text:"🌳 MEJORAS: STATS Y ÁRBOL 🌳",color:"green",bold:true}}
 kill @e[type=minecraft:marker,tag=sr_roster_chest,distance=..15]
+kill @e[type=minecraft:marker,tag=sr_armory_chest,distance=..15]
+kill @e[type=minecraft:marker,tag=sr_upg_chest,distance=..15]
+summon minecraft:marker ~3 ~1 ~6 {Tags:["sr_armory_chest"]}
 summon minecraft:marker ~3 ~1 ~7 {Tags:["sr_roster_chest"]}
+summon minecraft:marker ~3 ~1 ~8 {Tags:["sr_upg_chest"]}
+execute positioned ~3 ~1 ~6 run function soulbound_rpg:cottage/fill_armory
 execute positioned ~3 ~1 ~7 run function soulbound_rpg:cottage/fill_roster
+execute positioned ~3 ~1 ~8 run function soulbound_rpg:cottage/fill_upgrades
 setblock ~-4 ~0 ~6 minecraft:crafting_table
 setblock ~-4 ~0 ~7 minecraft:furnace[facing=east]
 setblock ~-4 ~0 ~8 minecraft:chest[facing=east]{CustomName:{text:"🎁 Cofre de Bienvenida Soulbound",color:"light_purple",bold:true}}
@@ -72,5 +78,5 @@ particle minecraft:heart ~0 ~2 ~7 2.5 1.5 2.5 0.1 30 force
 playsound minecraft:ui.toast.challenge_complete player @a[distance=..32] ~ ~ ~ 1 1.1
 title @s times 5 45 15
 title @s title {text:"🏠 REFUGIO SOULBOUND",color:"gold",bold:true}
-title @s subtitle {text:"¡Abre el Barril del Altar para elegir clase o el Cofre de Bienvenida!",color:"light_purple"}
-tellraw @a {"text": "🏠♥ ¡Cabaña Inicial construida! Incluye Cofre Roster de Clases, Cofre de Bienvenida, 2 camas, Fogata Mágica y Peluches.", "color": "green", "bold": true}
+title @s subtitle {text:"¡Usa los 3 Barriles visuales del Altar (Clases, Reliquias y Mejoras)!",color:"light_purple"}
+tellraw @a {"text": "🏠♥ ¡Cabaña construida! En el Altar tienes 3 Barriles visuales: Armería de Reliquias, Roster de Clases y Mejoras.", "color": "green", "bold": true}

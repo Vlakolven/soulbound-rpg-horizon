@@ -592,9 +592,9 @@ ITEMS: list[dict] = [
     # Core RPG & Duo items
     {
         "id": "rpg_grimoire",
-        "en": "Soulbound RPG Grimoire",
-        "es": "Grimorio RPG Soulbound",
-        "template": "minecraft:book",
+        "en": "Soulbound RPG Menu",
+        "es": "Menú RPG Soulbound",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -610,7 +610,7 @@ ITEMS: list[dict] = [
         "id": "soul_ring",
         "en": "Soulbound Ring",
         "es": "Anillo de Vínculo",
-        "template": "minecraft:gold_nugget",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -627,7 +627,7 @@ ITEMS: list[dict] = [
         "id": "duo_pouch",
         "en": "Shared Duo Pouch",
         "es": "Bolsa Compartida de Pareja",
-        "template": "minecraft:leather",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "rare",
         "parent": "minecraft:item/generated",
@@ -644,7 +644,7 @@ ITEMS: list[dict] = [
         "id": "love_letter",
         "en": "Love Letter",
         "es": "Carta de Amor",
-        "template": "minecraft:paper",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 16,
         "rarity": "uncommon",
         "parent": "minecraft:item/generated",
@@ -692,7 +692,7 @@ ITEMS: list[dict] = [
         "id": "arcane_wand",
         "en": "Arcane Spell Wand",
         "es": "Varita Arcana",
-        "template": "minecraft:blaze_rod",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "rare",
         "parent": "minecraft:item/handheld",
@@ -709,7 +709,7 @@ ITEMS: list[dict] = [
         "id": "frost_staff",
         "en": "Frostbite Staff",
         "es": "Bastón de Escarcha",
-        "template": "minecraft:blaze_rod",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "rare",
         "parent": "minecraft:item/handheld",
@@ -726,7 +726,7 @@ ITEMS: list[dict] = [
         "id": "phoenix_feather",
         "en": "Dual Phoenix Feather",
         "es": "Pluma del Fénix Dual",
-        "template": "minecraft:feather",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -743,7 +743,7 @@ ITEMS: list[dict] = [
         "id": "healing_charm",
         "en": "Guardian Healing Charm",
         "es": "Amuleto Sanador",
-        "template": "minecraft:amethyst_shard",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "rare",
         "parent": "minecraft:item/generated",
@@ -1034,12 +1034,12 @@ ITEMS: list[dict] = [
             "result": {"id": f"{MOD_ID}:chrono_emblem", "count": 1},
         },
     },
-    # Advanced Arcane Items (v2.0)
+    # Advanced Arcane Items (v2.2 — right-click enabled via carrot_on_a_stick template)
     {
         "id": "chrono_hourglass",
         "en": "Chrono Hourglass",
         "es": "Reloj de Arena Cronomante",
-        "template": "minecraft:clock",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -1056,7 +1056,7 @@ ITEMS: list[dict] = [
         "id": "druid_staff",
         "en": "Grove Sanctuary Staff",
         "es": "Bastón del Bosque",
-        "template": "minecraft:blaze_rod",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "rare",
         "parent": "minecraft:item/handheld",
@@ -1070,10 +1070,27 @@ ITEMS: list[dict] = [
         },
     },
     {
+        "id": "beast_orb",
+        "en": "Druid Beast Tamer Orb",
+        "es": "Orbe de Bestias del Druida",
+        "template": "minecraft:carrot_on_a_stick",
+        "max_stack_size": 1,
+        "rarity": "epic",
+        "parent": "minecraft:item/generated",
+        "sprite": SPRITE_ORB,
+        "palette": pal(a="#1e8a3c", A="#6eff8a"),
+        "recipe": {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" L ", "LML", " W "],
+            "key": {"L": "minecraft:oak_leaves", "M": f"{MOD_ID}:mana_crystal", "W": "minecraft:wheat"},
+            "result": {"id": f"{MOD_ID}:beast_orb", "count": 1},
+        },
+    },
+    {
         "id": "gravity_orb",
         "en": "Void Gravity Orb",
         "es": "Orbe Gravitacional",
-        "template": "minecraft:ender_pearl",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -1090,7 +1107,7 @@ ITEMS: list[dict] = [
         "id": "storm_tome",
         "en": "Tome of Tempests",
         "es": "Tomo de Tormentas",
-        "template": "minecraft:book",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 1,
         "rarity": "epic",
         "parent": "minecraft:item/generated",
@@ -1106,7 +1123,7 @@ ITEMS: list[dict] = [
         "id": "respec_scroll",
         "en": "Scroll of Rebirth (Respec)",
         "es": "Pergamino de Reinicio RPG",
-        "template": "minecraft:paper",
+        "template": "minecraft:carrot_on_a_stick",
         "max_stack_size": 16,
         "rarity": "rare",
         "parent": "minecraft:item/generated",
@@ -1321,8 +1338,8 @@ def main() -> None:
     (MOD_DIR / "horizon-mod.toml").write_text(
         f'''id = "{MOD_ID}"
 name = "Soulbound RPG"
-version = "2.1.1"
-description = "Full Duo + RPG mod for Horizon: Smash-style UI & Grimoire Book, Roster Chest GUI, personal Mana bossbars, Starter Cottage, 10 classes, 30-node skill tree, 4 RPG stats, 24 animated spells, bond levels, 32 items & 8 blocks."
+version = "2.2.0"
+description = "Full Duo + RPG mod for Horizon: Right-Click Spells, 3 Visual Chest GUIs, Druid Beast Tamer (capture & command animals!), Starter Cottage, 10 classes, 30-node skill tree, 4 RPG stats, 24 animated spells, 33 items & 8 blocks."
 authors = ["Manu & Partner"]
 license = "MIT"
 api = "0.2"

@@ -27,6 +27,13 @@ execute if score @s sr_near_duo matches 1 run effect give @s minecraft:regenerat
 execute if score @s sr_near_duo matches 1 if score #couple sr_bond_lvl matches 5.. run effect give @s minecraft:regeneration 3 1 true
 execute if score @s sr_near_duo matches 1 if score @s sr_sk_d1 matches 1.. run effect give @s minecraft:strength 3 0 true
 execute if score #couple sr_bond_lvl matches 3.. if entity @s[tag=sr_partner] if entity @a[tag=sr_partner,distance=0.1..3.5] run particle minecraft:heart ~ ~2.0 ~ 0.35 0.25 0.35 0.02 2 force
+execute if predicate soulbound_rpg:off_soul_ring run effect give @s minecraft:regeneration 3 0 true
+execute if predicate soulbound_rpg:off_soul_ring run particle minecraft:heart ~ ~1.8 ~ 0.35 0.25 0.35 0.02 2 force
+execute if predicate soulbound_rpg:off_healing_charm run effect give @s minecraft:regeneration 3 1 true
+execute if predicate soulbound_rpg:off_phoenix_feather run effect give @s minecraft:fire_resistance 4 0 true
+execute if predicate soulbound_rpg:off_phoenix_feather run effect give @s minecraft:slow_falling 3 0 true
+execute if predicate soulbound_rpg:off_chrono_hourglass run effect give @s minecraft:haste 3 0 true
+execute if predicate soulbound_rpg:off_chrono_hourglass run effect give @s minecraft:speed 3 0 true
 scoreboard players set @s sr_mine_tot 0
 scoreboard players operation @s sr_mine_tot += @s sr_mine_stone
 scoreboard players operation @s sr_mine_tot += @s sr_mine_deep

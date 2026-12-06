@@ -6,6 +6,8 @@ execute if score @s sr_cd_ring matches 1.. run scoreboard players remove @s sr_c
 execute if score @s sr_cd_revive matches 1.. run scoreboard players remove @s sr_cd_revive 1
 execute if score @s sr_cd_pouch matches 1.. run scoreboard players remove @s sr_cd_pouch 1
 execute if score @s sr_cd_combo matches 1.. run scoreboard players remove @s sr_cd_combo 1
+execute if score @s sr_cd_beast matches 1.. run scoreboard players remove @s sr_cd_beast 1
+function soulbound_rpg:items/check_rightclick
 execute if score @s sr_trail_dash matches 1.. run particle minecraft:cloud ~ ~0.4 ~ 0.25 0.15 0.25 0.04 6 force
 execute if score @s sr_trail_dash matches 1.. run particle minecraft:end_rod ~ ~0.6 ~ 0.2 0.2 0.2 0.02 2 force
 execute if score @s sr_trail_dash matches 1.. run scoreboard players remove @s sr_trail_dash 1
@@ -31,4 +33,5 @@ scoreboard players operation @s sr_kills_prev = @s sr_kills
 execute if score @s sr_downed matches 1.. run scoreboard players remove @s sr_downed 1
 execute if score @s sr_downed matches 1.. if entity @a[tag=sr_partner,distance=0.1..3.5] run function soulbound_rpg:duo/revive_now
 execute if entity @s[tag=sr_partner] if score @s sr_downed matches 0 if score @s sr_cd_revive matches 0 if score @s sr_hp matches 1..4 if entity @a[tag=sr_partner,distance=0.1..80] run function soulbound_rpg:duo/enter_downed
-execute if entity @e[type=minecraft:marker,tag=sr_roster_chest,distance=..8] run function soulbound_rpg:cottage/check_roster_pick
+execute if entity @e[type=minecraft:marker,tag=sr_roster_chest,distance=..10] run function soulbound_rpg:cottage/check_roster_pick
+execute if entity @e[type=minecraft:marker,tag=sr_upg_chest,distance=..10] run function soulbound_rpg:cottage/check_roster_pick

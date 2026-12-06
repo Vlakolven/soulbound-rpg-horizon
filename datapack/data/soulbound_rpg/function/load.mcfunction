@@ -64,6 +64,8 @@ scoreboard objectives add sr_trail_dash dummy
 scoreboard objectives add sr_trail_shadow dummy
 scoreboard objectives add sr_trail_vortex dummy
 scoreboard objectives add sr_meteor_air dummy
+scoreboard objectives add sr_beasts dummy
+scoreboard objectives add sr_cd_beast dummy
 scoreboard objectives add sr_sk_c1 dummy
 scoreboard objectives add sr_sk_c2 dummy
 scoreboard objectives add sr_sk_c3 dummy
@@ -115,6 +117,8 @@ bossbar set soulbound_rpg:couple style notched_10
 bossbar set soulbound_rpg:couple max 10
 bossbar set soulbound_rpg:couple value 0
 execute unless score #quest sr_quest_id matches 1..6 run function soulbound_rpg:duo/quest_next
+function soulbound_rpg:rpg/init_rc
+function soulbound_rpg:hud/sidebar_init
 scoreboard players enable @a sr_menu
 scoreboard players enable @a sr_act
-tellraw @a [{"text": "✦ Soulbound RPG v2.1 ", "color": "light_purple", "bold": true}, {"text": "(UI Smash • Grimorio Visual • Cabaña Inicial) ", "color": "gray"}, {"text": "[Abrir Menú]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 1"}, "hover_event": {"action": "show_text", "value": "Haz clic o escribe /trigger sr_menu"}}, {"text": " "}, {"text": "[🏠 Cabaña Inicial]", "color": "green", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 506"}, "hover_event": {"action": "show_text", "value": "Construye el Refugio Soulbound con Roster visual y cofre"}}, {"text": " "}, {"text": "[📖 Grimorio]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Recibe tu Libro Grimorio visual y kit inicial"}}]
+tellraw @a [{"text": "✦ Soulbound RPG v2.2 ", "color": "light_purple", "bold": true}, {"text": "(Clic Derecho + 3 Cofres Visuales + Druida Domador) ", "color": "gray"}, {"text": "[🏠 Crear Cabaña con Cofres]", "color": "green", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 506"}, "hover_event": {"action": "show_text", "value": "Construye el Refugio Soulbound con los 3 Barriles visuales"}}, {"text": " "}, {"text": "[⚔ Clases]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 2"}, "hover_event": {"action": "show_text", "value": "Elegir clase"}}, {"text": " "}, {"text": "[🎁 Kit]", "color": "aqua", "bold": true, "click_event": {"action": "run_command", "command": "/trigger sr_act set 9"}, "hover_event": {"action": "show_text", "value": "Recibir kit inicial"}}]

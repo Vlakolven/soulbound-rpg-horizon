@@ -1,6 +1,6 @@
 {
   "itemGroup.soulbound_rpg": "Soulbound RPG",
-  "item.soulbound_rpg.rpg_grimoire": "Grimorio RPG Soulbound",
+  "item.soulbound_rpg.rpg_grimoire": "Menú RPG Soulbound",
   "item.soulbound_rpg.soul_ring": "Anillo de Vínculo",
   "item.soulbound_rpg.duo_pouch": "Bolsa Compartida de Pareja",
   "item.soulbound_rpg.love_letter": "Carta de Amor",
@@ -29,6 +29,7 @@
   "item.soulbound_rpg.chrono_emblem": "Emblema de Cronomante",
   "item.soulbound_rpg.chrono_hourglass": "Reloj de Arena Cronomante",
   "item.soulbound_rpg.druid_staff": "Bastón del Bosque",
+  "item.soulbound_rpg.beast_orb": "Orbe de Bestias del Druida",
   "item.soulbound_rpg.gravity_orb": "Orbe Gravitacional",
   "item.soulbound_rpg.storm_tome": "Tomo de Tormentas",
   "item.soulbound_rpg.respec_scroll": "Pergamino de Reinicio RPG",

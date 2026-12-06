@@ -1,5 +1,7 @@
 scoreboard players set @s sr_class 10
 scoreboard players set @s sr_slot1 19
+scoreboard players set @s sr_slot2 4
+scoreboard players set @s sr_slot3 1
 scoreboard players set @s sr_active_slot 1
 function soulbound_rpg:rpg/recalc_stats
 scoreboard players operation @s sr_mana = @s sr_mana_max
@@ -12,6 +14,6 @@ scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_s
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
 title @s times 5 40 12
 title @s title {text:"⚔ CRONOMANTE",color:"blue",bold:true}
-title @s subtitle {text:"« MAESTRO DEL TIEMPO » — ¡LISTO PARA COMBATIR!",color:"gold"}
+title @s subtitle {text:"« MAESTRO DEL TIEMPO » — ¡CLIC DERECHO EN TU VARITA PARA LANZAR MAGIA!",color:"gold"}
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
 tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: CRONOMANTE! ", "color": "blue", "bold": true}, {"text": "Señor del tiempo: +40 Maná, -20% cooldown. Insignia: Burbuja Temporal", "color": "white"}]

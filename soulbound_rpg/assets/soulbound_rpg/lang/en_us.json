@@ -1,6 +1,6 @@
 {
   "itemGroup.soulbound_rpg": "Soulbound RPG",
-  "item.soulbound_rpg.rpg_grimoire": "Soulbound RPG Grimoire",
+  "item.soulbound_rpg.rpg_grimoire": "Soulbound RPG Menu",
   "item.soulbound_rpg.soul_ring": "Soulbound Ring",
   "item.soulbound_rpg.duo_pouch": "Shared Duo Pouch",
   "item.soulbound_rpg.love_letter": "Love Letter",
@@ -29,6 +29,7 @@
   "item.soulbound_rpg.chrono_emblem": "Chronomancer Class Emblem",
   "item.soulbound_rpg.chrono_hourglass": "Chrono Hourglass",
   "item.soulbound_rpg.druid_staff": "Grove Sanctuary Staff",
+  "item.soulbound_rpg.beast_orb": "Druid Beast Tamer Orb",
   "item.soulbound_rpg.gravity_orb": "Void Gravity Orb",
   "item.soulbound_rpg.storm_tome": "Tome of Tempests",
   "item.soulbound_rpg.respec_scroll": "Scroll of Rebirth (Respec)",

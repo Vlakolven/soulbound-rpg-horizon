@@ -1,6 +1,4 @@
-# Cast spell 23: Latido Compartido
-execute unless score @s sr_sk_d5 matches 1.. run tellraw @s {"text": "✖ Necesitas (Pareja 5) para usar Latido Compartido.", "color": "red"}
-execute unless score @s sr_sk_d5 matches 1.. run return 0
+# Cast spell 23: Latido Compartido (Relic/Starter-friendly: no hard frustrating blocks!)
 execute if score @s sr_cd_spell matches 1.. run tellraw @s {"text": "⏳ Hechizo en enfriamiento...", "color": "gray"}
 execute if score @s sr_cd_spell matches 1.. run return 0
 scoreboard players set @s sr_cost 40
@@ -13,7 +11,7 @@ execute if score @s sr_class matches 10 run scoreboard players set @s sr_cd_spel
 execute if score @s sr_sk_m4 matches 1.. run scoreboard players set @s sr_cd_spell 130
 scoreboard players add @s sr_xp 10
 execute if score #quest sr_quest_id matches 4 run scoreboard players add #quest sr_quest_prog 1
-execute if score @s sr_sk_m5 matches 1.. as @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,type=!minecraft:marker,type=!minecraft:item_display,type=!minecraft:block_display,type=!minecraft:arrow,type=!minecraft:lightning_bolt,tag=!sr_ally,distance=..6] run damage @s 3 minecraft:magic
+execute if score @s sr_sk_m5 matches 1.. as @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,type=!minecraft:marker,type=!minecraft:item_display,type=!minecraft:block_display,type=!minecraft:arrow,type=!minecraft:lightning_bolt,tag=!sr_ally,tag=!sr_beast,distance=..6] run damage @s 3 minecraft:magic
 effect give @s minecraft:instant_health 1 1 true
 effect give @s minecraft:regeneration 12 1 true
 effect give @s minecraft:speed 12 0 true

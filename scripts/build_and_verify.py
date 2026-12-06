@@ -109,11 +109,18 @@ def verify_datapack(items: set[str], blocks: set[str]) -> None:
     # Check every mcfunction
     fn_files = list(fn_root.rglob("*.mcfunction"))
     assert fn_files, "No mcfunction files found"
+    valid_chat_colors = {
+        "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple",
+        "gold", "gray", "dark_gray", "blue", "green", "aqua", "red",
+        "light_purple", "yellow", "white",
+    }
     for f in fn_files:
         txt = f.read_text(encoding="utf-8")
         assert "clickEvent" not in txt and "hoverEvent" not in txt, f"Legacy pre-1.21.5 tellraw key in {f}"
         assert "minecraft:generic." not in txt, f"Legacy pre-1.21.2 attribute prefix in {f}"
         assert "unless tag " not in txt, f"Invalid execute syntax 'unless tag' in {f}"
+        for col in re.findall(r'"?color"?\s*:\s*"([a-z_]+)"', txt):
+            assert col in valid_chat_colors, f"Invalid Minecraft chat color '{col}' in {f.name}"
         for ref in re.findall(rf"function {MOD_ID}:([a-z0-9_/]+)", txt):
             assert (fn_root / f"{ref}.mcfunction").is_file(), f"{f.name} calls missing function {MOD_ID}:{ref}"
         for pref in re.findall(rf"predicate {MOD_ID}:([a-z0-9_/]+)", txt):

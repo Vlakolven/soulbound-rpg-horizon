@@ -1,5 +1,7 @@
 scoreboard players set @s sr_class 4
 scoreboard players set @s sr_slot1 6
+scoreboard players set @s sr_slot2 4
+scoreboard players set @s sr_slot3 1
 scoreboard players set @s sr_active_slot 1
 function soulbound_rpg:rpg/recalc_stats
 scoreboard players operation @s sr_mana = @s sr_mana_max
@@ -11,7 +13,7 @@ scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_l
 scoreboard players set @e[type=minecraft:marker,tag=sr_vfx_new,limit=1] sr_vfx_step 0
 tag @e[type=minecraft:marker,tag=sr_vfx_new] remove sr_vfx_new
 title @s times 5 40 12
-title @s title {text:"⚔ ARQUERO",color:"lime",bold:true}
-title @s subtitle {text:"« TIRADOR CELESTE » — ¡LISTO PARA COMBATIR!",color:"gold"}
+title @s title {text:"⚔ ARQUERO",color:"green",bold:true}
+title @s subtitle {text:"« TIRADOR CELESTE » — ¡CLIC DERECHO EN TU VARITA PARA LANZAR MAGIA!",color:"gold"}
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 1.15
-tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: ARQUERO! ", "color": "lime", "bold": true}, {"text": "Cazador ágil: Velocidad, Arco Lunar. Insignia: Lluvia de Flechas", "color": "white"}]
+tellraw @s [{"text": "⚔ ¡LUCHADOR ELEGIDO: ARQUERO! ", "color": "green", "bold": true}, {"text": "Cazador ágil: Velocidad, Arco Lunar. Insignia: Lluvia de Flechas", "color": "white"}]
